@@ -49,10 +49,6 @@ collections:
         display_fields: ["title", "breed", "color"]
         required: false
         hint: "Выберите карточку отца. Его фото и родители автоматически появятся в родословной."
-      - { label: "Бабушка по маме (старый формат)", name: "maternalGrandmother", widget: "string", required: false }
-      - { label: "Дедушка по маме (старый формат)", name: "maternalGrandfather", widget: "string", required: false }
-      - { label: "Бабушка по папе (старый формат)", name: "paternalGrandmother", widget: "string", required: false }
-      - { label: "Дедушка по папе (старый формат)", name: "paternalGrandfather", widget: "string", required: false }
       - { label: "Дополнительная информация о родословной", name: "pedigree", widget: "text", required: false }
   - name: "news"
     label: "Новости"
