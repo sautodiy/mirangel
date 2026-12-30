@@ -50,6 +50,7 @@ collections:
         required: false
         hint: "Выберите карточку отца. Его фото и родители автоматически появятся в родословной."
       - { label: "Дополнительная информация о родословной", name: "pedigree", widget: "text", required: false }
+      - { label: "Документ родословной (PDF или изображение)", name: "pedigreeDocument", widget: "file", required: false, hint: "Прикрепите скан или PDF официальной родословной." }
   - name: "news"
     label: "Новости"
     folder: "content/news"
