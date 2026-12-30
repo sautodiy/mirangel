@@ -141,3 +141,7 @@ body{font-size:16px;line-height:1.65}
  .hero h1{font-size:49px}
  .featured .cat-visual{height:340px}
 }
+
+.hero-cat-detail{position:absolute;z-index:2;left:-28px;bottom:34px;width:clamp(112px,15vw,180px);height:clamp(135px,17vw,205px);object-fit:cover;object-position:center;border:8px solid var(--paper);box-shadow:0 12px 35px rgba(49,37,23,.2);border-radius:2px;transform:rotate(-4deg)}
+@media(max-width:850px){.hero-cat-detail{left:12px;bottom:20px;width:120px;height:145px;border-width:6px}}
+@media(max-width:560px){.hero-cat-detail{width:94px;height:116px;left:8px;bottom:15px}}
