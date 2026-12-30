@@ -64,3 +64,42 @@
   .cat-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .lightbox>img{max-width:calc(100vw - 54px);max-height:76vh}
 }
+
+/* Readability refinements */
+body{font-size:16px;line-height:1.65}
+.nav{font-size:13px}
+.eyebrow,.section-kicker{font-size:10px;letter-spacing:.18em}
+.hero-lead{font-size:16px;line-height:1.8}
+.text-link,.under-link{font-size:13px}
+.hero-note{font-size:11px}
+.cat-card h3{font-size:24px}
+.cat-card p{font-size:12px}
+.status{font-size:10px;padding:7px 10px}
+.large-copy{font-size:23px;line-height:1.6}
+.muted{font-size:14px;line-height:1.8}
+.facts div{font-size:13px;padding:13px 0}
+.pedigree-generation-count{font-size:10px}
+.pedigree-label{font-size:10px}
+.pedigree-parent>span{font-size:10px}
+.pedigree-parent strong{font-size:19px}
+.pedigree-parent small{font-size:11px}
+.pedigree-parent em{font-size:11px}
+.pedigree-toggle{font-size:12px}
+.pedigree-document strong{font-size:16px}
+.pedigree-document small{font-size:11px}
+.filters label,.filters select{font-size:12px}
+.filters>span{font-size:12px}
+.page-heading p{font-size:14px}
+.news-item time{font-size:12px}
+.news-item p{font-size:14px;line-height:1.8}
+.footer-bottom{font-size:11px}
+@media(max-width:560px){
+  body{font-size:16px}
+  .hero-lead{font-size:15px}
+  .cat-card h3{font-size:23px}
+  .cat-card p{font-size:13px}
+  .facts div{font-size:13px}
+  .large-copy{font-size:21px}
+  .muted{font-size:13px}
+  .pedigree-parent strong{font-size:17px}
+}
