@@ -83,8 +83,8 @@ function readCollection(files, type) {
         birthDate: data.birthDate || '',
         status: data.status || 'Свободен',
         description: data.description || '',
-        image: data.image || '',
         gallery: Array.isArray(data.gallery) ? data.gallery : [],
+        image: data.image || (Array.isArray(data.gallery) ? data.gallery[0] || '' : ''),
         parents: { mother: data.mother || '', father: data.father || '' },
         pedigree: data.pedigree || '',
         published: data.published === true
