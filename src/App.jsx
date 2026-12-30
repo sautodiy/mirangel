@@ -16,8 +16,15 @@ function CatVisual({ cat, large = false }) {
   return <div className={large ? 'cat-visual cat-visual-large' : 'cat-visual'}>{cat.image ? <img src={cat.image} alt={cat.name}/> : <div className="cat-placeholder"><PawPrint size={large ? 52 : 38}/><span>Фотография скоро появится</span></div>}<span className="visual-breed">{cat.breed}</span></div>;
 }
 
+function formatBirthDate(value) {
+  if (!value) return '';
+  const date = new Date(`${value}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+}
+
 function CatCard({ cat }) {
-  return <Link className="cat-card" to={`/cats/${cat.slug}`}><CatVisual cat={cat}/><div className="cat-card-info"><div><h3>{cat.name}</h3><p>{cat.color} · {cat.sex.toLowerCase()}</p></div><span className={cat.status === 'Свободен' ? 'status status-free' : 'status'}>{cat.status}</span></div></Link>;
+  return <Link className="cat-card" to={`/cats/${cat.slug}`}><CatVisual cat={cat}/><div className="cat-card-info"><div><h3>{cat.name}</h3><p>{cat.color}{cat.color && cat.sex ? ' · ' : ''}{cat.sex.toLowerCase()}</p></div><span className={cat.status === 'Свободен' ? 'status status-free' : 'status'}>{cat.status}</span></div></Link>;
 }
 
 function Home() {
@@ -35,7 +42,45 @@ function CatPage() {
   const { slug } = useParams();
   const cat = visibleCats.find(item => item.slug === slug);
   if (!cat) return <main className="page section"><h1>Страница не найдена</h1><Link to="/cats" className="under-link">Вернуться в каталог</Link></main>;
-  return <main className="page section"><Link to="/cats" className="under-link">← Все кошки</Link><div className="detail-grid"><CatVisual cat={cat} large/><div><div className="section-kicker">MIRANGEL / PROFILE</div><h1>{cat.name}</h1><span className="status">{cat.status}</span><p className="large-copy">{cat.description}</p><dl className="facts"><div><dt>Порода</dt><dd>{cat.breed}</dd></div><div><dt>Пол</dt><dd>{cat.sex}</dd></div><div><dt>Окрас</dt><dd>{cat.color}</dd></div><div><dt>Дата рождения</dt><dd>{cat.birthDate}</dd></div><div><dt>Мама</dt><dd>{cat.parents.mother}</dd></div><div><dt>Папа</dt><dd>{cat.parents.father}</dd></div></dl><h3>Родословная</h3><p className="muted">{cat.pedigree}</p><a className="button button-dark" href="mailto:hello@mirangel.ru">Узнать о котёнке <ArrowRight size={16}/></a></div></div></main>;
+
+  const gallery = [...new Set([cat.image, ...(cat.gallery || [])].filter(Boolean))];
+  const parents = cat.parents || {};
+  const hasParents = Boolean(parents.mother || parents.father);
+  const birthDate = formatBirthDate(cat.birthDate);
+
+  return <main className="page section">
+    <Link to="/cats" className="under-link">← Все кошки</Link>
+    <div className="detail-grid">
+      <div className="detail-media">
+        <CatVisual cat={cat} large/>
+        {gallery.length > 1 && <div className="cat-gallery" aria-label="Фотогалерея">
+          {gallery.map((src, index) => <a className="gallery-photo" href={src} target="_blank" rel="noreferrer" key={src}>
+            <img src={src} alt={`${cat.name}, фотография ${index + 1}`}/>
+          </a>)}
+        </div>}
+      </div>
+      <div className="detail-copy">
+        <div className="section-kicker">MIRANGEL / PROFILE</div>
+        <h1>{cat.name}</h1>
+        <span className={cat.status === 'Свободен' ? 'status status-free' : 'status'}>{cat.status}</span>
+        {cat.description && <p className="large-copy">{cat.description}</p>}
+        <dl className="facts">
+          {cat.breed && <div><dt>Порода</dt><dd>{cat.breed}</dd></div>}
+          {cat.sex && <div><dt>Пол</dt><dd>{cat.sex}</dd></div>}
+          {cat.color && <div><dt>Окрас</dt><dd>{cat.color}</dd></div>}
+          {birthDate && <div><dt>Дата рождения</dt><dd>{birthDate}</dd></div>}
+          {parents.mother && <div><dt>Мама</dt><dd>{parents.mother}</dd></div>}
+          {parents.father && <div><dt>Папа</dt><dd>{parents.father}</dd></div>}
+        </dl>
+        {(cat.pedigree || hasParents) && <section className="pedigree">
+          <h3>Родословная</h3>
+          {cat.pedigree && <p className="muted">{cat.pedigree}</p>}
+          {hasParents && <p className="pedigree-parents">{[parents.mother && `Мама: ${parents.mother}`, parents.father && `Папа: ${parents.father}`].filter(Boolean).join(' · ')}</p>}
+        </section>}
+        <a className="button button-dark" href="mailto:hello@mirangel.ru?subject=Вопрос%20о%20котёнке">Узнать о котёнке <ArrowRight size={16}/></a>
+      </div>
+    </div>
+  </main>;
 }
 
 function NewsPage() {
