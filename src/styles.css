@@ -282,3 +282,76 @@ body{font-size:16px;line-height:1.65}
  .values-intro h2{font-size:38px}
  .values-intro>p{font-size:14px}
 }
+
+
+/* Editorial About story: photography, warm paper tones and a restrained achievement strip */
+.about-story{padding-top:104px;padding-bottom:92px;position:relative}
+.about-story-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(48px,7vw,112px);align-items:center;margin-top:30px}
+.about-story-media{position:relative;min-height:570px;padding:0 62px 38px 0}
+.about-photo-main{position:relative;height:520px;overflow:hidden;background:#e8dfd1;border-radius:2px 150px 2px 2px;box-shadow:0 24px 60px rgba(67,50,29,.12)}
+.about-photo-main img{width:100%;height:100%;object-fit:cover;object-position:68% center;display:block}
+.about-photo-label{position:absolute;left:22px;bottom:22px;padding:10px 13px;background:rgba(248,245,238,.9);font-size:9px;letter-spacing:.18em;color:#756344}
+.about-photo-detail{position:absolute;right:0;bottom:0;width:38%;height:220px;border:9px solid var(--paper);background:#e8dfd1;box-shadow:0 14px 36px rgba(67,50,29,.17);transform:rotate(3deg)}
+.about-photo-detail img{width:100%;height:100%;object-fit:cover;object-position:76% 28%;display:block}
+.about-photo-detail span{position:absolute;left:0;right:0;bottom:0;padding:9px 7px;background:rgba(248,245,238,.9);font:italic 10px 'Playfair Display',serif;text-align:center;color:#6d604c}
+.about-photo-seal{position:absolute;right:24px;top:24px;width:94px;height:94px;border:1px solid rgba(165,138,91,.58);border-radius:50%;background:rgba(248,245,238,.82);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#987b4d}
+.about-photo-seal span{font-size:7px;line-height:1.45;letter-spacing:.16em;text-align:center}
+.about-story-copy{max-width:560px;padding:12px 0}
+.about-overline{font-size:9px;letter-spacing:.24em;color:#9a8665}
+.about-story-copy h2{font:400 clamp(42px,4.6vw,65px)/1.12 'Playfair Display',serif;letter-spacing:-.035em;margin:22px 0 25px;color:var(--ink)}
+.about-story-copy h2 em{font-weight:400;color:var(--gold)}
+.about-lead{font:400 clamp(20px,2vw,25px)/1.55 'Playfair Display',serif;color:#51483b;margin:0 0 18px}
+.about-description{max-width:500px;font-size:15px;line-height:1.95;color:#777064;margin:0}
+.about-signature{display:flex;align-items:center;gap:13px;margin:29px 0 27px;color:#8b7b60;font:italic 14px 'Playfair Display',serif}
+.signature-line{width:38px;height:1px;background:var(--gold)}
+.about-contact-button{display:inline-flex;align-items:center;gap:18px;padding:15px 20px;background:#302f29;color:#fbf8f1;font-size:12px;letter-spacing:.02em;transition:background .2s,transform .2s}
+.about-contact-button:hover{background:#61533d;transform:translateY(-2px)}
+.about-achievements{position:relative;margin-top:76px;padding:27px 0 0;border-top:1px solid rgba(165,138,91,.32)}
+.about-demo-note{position:absolute;right:0;top:-10px;padding:3px 8px;background:var(--paper);color:#9a8665;font-size:9px;letter-spacing:.08em}
+.about-achievements-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.about-achievement{display:flex;align-items:center;gap:17px;padding:12px 22px;border-right:1px solid rgba(165,138,91,.32);min-width:0}
+.about-achievement:first-child{padding-left:0}
+.about-achievement:last-child{border-right:0}
+.achievement-icon{width:46px;height:46px;flex:none;display:grid;place-items:center;color:#a27c43}
+.about-achievement strong{display:block;font:500 24px 'Playfair Display',serif;color:#5a4932;margin-bottom:3px}
+.about-achievement h3{font:500 15px/1.35 'Playfair Display',serif;margin:0 0 4px;color:#403a30}
+.about-achievement p{font-size:10px;line-height:1.55;color:#8b8376;margin:0}
+@media(max-width:900px){
+ .about-story{padding-top:76px;padding-bottom:72px}
+ .about-story-grid{grid-template-columns:1fr;gap:35px}
+ .about-story-media{min-height:500px;max-width:720px;width:100%;margin:auto}
+ .about-photo-main{height:470px}
+ .about-photo-detail{height:190px}
+ .about-story-copy{max-width:720px}
+ .about-achievements{margin-top:54px}
+ .about-achievements-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:15px}
+ .about-achievement:nth-child(2){border-right:0}
+ .about-achievement:nth-child(3){padding-left:0}
+}
+@media(max-width:560px){
+ .about-story{padding-top:58px;padding-bottom:55px}
+ .about-story-grid{margin-top:20px;gap:25px}
+ .about-story-media{min-height:365px;padding:0 34px 25px 0}
+ .about-photo-main{height:350px;border-top-right-radius:105px}
+ .about-photo-label{left:12px;bottom:12px;font-size:8px}
+ .about-photo-detail{width:42%;height:135px;border-width:6px}
+ .about-photo-detail span{font-size:8px;padding:6px 4px}
+ .about-photo-seal{width:70px;height:70px;right:10px;top:10px}
+ .about-photo-seal svg{width:13px}
+ .about-photo-seal span{font-size:6px}
+ .about-story-copy h2{font-size:clamp(37px,10vw,48px);margin:15px 0 18px}
+ .about-lead{font-size:20px}
+ .about-description{font-size:14px;line-height:1.85}
+ .about-signature{margin:22px 0}
+ .about-contact-button{width:100%;justify-content:space-between}
+ .about-achievements{margin-top:48px;padding-top:24px}
+ .about-demo-note{position:static;display:inline-block;margin-bottom:12px;background:transparent;padding:0;font-size:8px}
+ .about-achievements-grid{grid-template-columns:1fr 1fr;gap:8px}
+ .about-achievement{padding:10px 8px;gap:8px;border-right:0}
+ .about-achievement:first-child,.about-achievement:nth-child(3){padding-left:8px}
+ .achievement-icon{width:34px;height:34px}
+ .achievement-icon svg{width:22px}
+ .about-achievement strong{font-size:20px}
+ .about-achievement h3{font-size:13px}
+ .about-achievement p{font-size:9px}
+}
