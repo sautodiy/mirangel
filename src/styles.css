@@ -44,3 +44,10 @@
 .pedigree-note{margin-top:14px}
 .facts dd a{border-bottom:1px solid var(--gold)}
 @media(max-width:560px){.pedigree-parent-grid{gap:8px}.pedigree-parent{padding:9px}.pedigree-parent strong{font-size:15px}.pedigree-heading{align-items:start;gap:12px;flex-direction:column}}
+
+.pedigree-document{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 16px;margin-top:16px;border:1px solid var(--line);background:#eee9df;transition:border-color .2s}
+.pedigree-document:hover{border-color:var(--gold)}
+.pedigree-document span{display:grid;gap:5px}
+.pedigree-document strong{font:500 14px 'Playfair Display',serif}
+.pedigree-document small{font-size:9px;color:var(--muted)}
+.pedigree-document>svg{color:var(--gold);flex:none}
