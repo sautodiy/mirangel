@@ -3,7 +3,9 @@ import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
 import { ArrowDown, ArrowRight, Instagram, Mail, Menu, PawPrint, Phone, X } from 'lucide-react';
 import { cats, news, siteSettings } from './data/content.js';
 
-const visibleCats = cats.filter((cat) => cat.published);
+const publishedCats = cats.filter((cat) => cat.published);
+const visibleCats = publishedCats.filter((cat) => cat.showInCatalog !== false);
+const catsBySlug = new Map(publishedCats.map((cat) => [cat.slug, cat]));
 const visibleNews = news.filter((item) => item.published);
 
 function Header() {
@@ -49,22 +51,35 @@ function CatsPage() {
   return <main className="page section"><div className="section-kicker">КОЛЛЕКЦИЯ / MIRANGEL</div><div className="page-heading"><h1>Наши <em>кошки</em></h1><p>Каждый характер — отдельная история.</p></div><div className="filters"><label>Порода <select value={breed} onChange={e => setBreed(e.target.value)}><option>Все</option><option>короткошёрстная</option><option>длинношёрстная</option></select></label><label>Статус <select value={status} onChange={e => setStatus(e.target.value)}><option>Все</option><option>Свободен</option><option>Резерв</option><option>Дома</option></select></label><span>{filtered.length} питомца</span></div><div className="cat-grid">{filtered.map(cat => <CatCard key={cat.slug} cat={cat}/>)}</div>{!filtered.length && <p className="empty">По выбранным параметрам пока никого нет.</p>}</main>;
 }
 
+function ParentCard({ cat, label, fallback }) {
+  if (!cat) return fallback ? <div className="pedigree-parent pedigree-parent-empty"><span>{label}</span><strong>{fallback}</strong><small>Профиль не добавлен</small></div> : null;
+  return <Link className="pedigree-parent" to={`/cats/${cat.slug}`}>
+    {cat.image ? <img src={cat.image} alt={cat.name}/> : <div className="pedigree-parent-placeholder"><PawPrint size={22}/></div>}
+    <span>{label}</span><strong>{cat.name}</strong><small>{[cat.breed, cat.color].filter(Boolean).join(' · ') || 'Питомник Mirangel'}</small>
+    <em>Открыть профиль <ArrowRight size={12}/></em>
+  </Link>;
+}
+
 function CatPage() {
   const { slug } = useParams();
   const [lightboxIndex, setLightboxIndex] = useState(null);
-  const cat = visibleCats.find(item => item.slug === slug);
+  const [showAncestors, setShowAncestors] = useState(false);
+  const cat = publishedCats.find(item => item.slug === slug);
   if (!cat) return <main className="page section"><h1>Страница не найдена</h1><Link to="/cats" className="under-link">Вернуться в каталог</Link></main>;
 
   const gallery = [...new Set([cat.image, ...(cat.gallery || [])].filter(Boolean))];
-  const parents = cat.parents || {};
-  const hasParents = Boolean(parents.mother || parents.father);
+  const mother = cat.parents?.motherSlug ? catsBySlug.get(cat.parents.motherSlug) : null;
+  const father = cat.parents?.fatherSlug ? catsBySlug.get(cat.parents.fatherSlug) : null;
+  const legacyMother = cat.parents?.motherName || (!cat.parents?.motherSlug ? cat.parents?.mother : '');
+  const legacyFather = cat.parents?.fatherName || (!cat.parents?.fatherSlug ? cat.parents?.father : '');
+  const hasParents = Boolean(mother || father || legacyMother || legacyFather);
+  const ancestors = [
+    { label: 'Бабушка по маме', cat: mother?.parents?.motherSlug ? catsBySlug.get(mother.parents.motherSlug) : null, fallback: mother?.parents?.motherName || mother?.parents?.mother || cat.maternalGrandmother },
+    { label: 'Дедушка по маме', cat: mother?.parents?.fatherSlug ? catsBySlug.get(mother.parents.fatherSlug) : null, fallback: mother?.parents?.fatherName || mother?.parents?.father || cat.maternalGrandfather },
+    { label: 'Бабушка по папе', cat: father?.parents?.motherSlug ? catsBySlug.get(father.parents.motherSlug) : null, fallback: father?.parents?.motherName || father?.parents?.mother || cat.paternalGrandmother },
+    { label: 'Дедушка по папе', cat: father?.parents?.fatherSlug ? catsBySlug.get(father.parents.fatherSlug) : null, fallback: father?.parents?.fatherName || father?.parents?.father || cat.paternalGrandfather }
+  ].filter(item => item.cat || item.fallback);
   const birthDate = formatBirthDate(cat.birthDate);
-  const grandparents = [
-    { label: 'Бабушка по маме', value: cat.maternalGrandmother },
-    { label: 'Дедушка по маме', value: cat.maternalGrandfather },
-    { label: 'Бабушка по папе', value: cat.paternalGrandmother },
-    { label: 'Дедушка по папе', value: cat.paternalGrandfather }
-  ].filter(item => item.value);
 
   return <main className="page section">
     <Link to="/cats" className="under-link">← Все кошки</Link>
@@ -87,21 +102,26 @@ function CatPage() {
           {cat.sex && <div><dt>Пол</dt><dd>{cat.sex}</dd></div>}
           {cat.color && <div><dt>Окрас</dt><dd>{cat.color}</dd></div>}
           {birthDate && <div><dt>Дата рождения</dt><dd>{birthDate}</dd></div>}
-          {parents.mother && <div><dt>Мама</dt><dd>{parents.mother}</dd></div>}
-          {parents.father && <div><dt>Папа</dt><dd>{parents.father}</dd></div>}
+          {mother && <div><dt>Мама</dt><dd><Link to={`/cats/${mother.slug}`}>{mother.name}</Link></dd></div>}
+          {!mother && legacyMother && <div><dt>Мама</dt><dd>{legacyMother}</dd></div>}
+          {father && <div><dt>Папа</dt><dd><Link to={`/cats/${father.slug}`}>{father.name}</Link></dd></div>}
+          {!father && legacyFather && <div><dt>Папа</dt><dd>{legacyFather}</dd></div>}
         </dl>
-        {(cat.pedigree || hasParents || grandparents.length) && <section className="pedigree">
-          <h3>Родословная</h3>
-          {cat.pedigree && <p className="muted">{cat.pedigree}</p>}
-          {(hasParents || grandparents.length > 0) && <div className="pedigree-tree">
-            <div className="pedigree-generation"><span className="pedigree-label">Родители</span><div className="pedigree-pair">
-              {parents.mother && <div className="pedigree-node"><small>Мама</small>{parents.mother}</div>}
-              {parents.father && <div className="pedigree-node"><small>Папа</small>{parents.father}</div>}
-            </div></div>
-            {grandparents.length > 0 && <div className="pedigree-generation"><span className="pedigree-label">Предыдущее поколение</span><div className="pedigree-pair">
-              {grandparents.map(item => <div className="pedigree-node" key={item.label}><small>{item.label}</small>{item.value}</div>)}
-            </div></div>}
-          </div>}
+        {(cat.pedigree || hasParents || ancestors.length) && <section className="pedigree">
+          <div className="pedigree-heading"><div><span className="section-kicker">MIRANGEL / FAMILY</span><h3>Родословная</h3></div><span className="pedigree-generation-count">до 3 поколений</span></div>
+          <div className="pedigree-tree">
+            <span className="pedigree-label">Первое поколение · родители</span>
+            <div className="pedigree-parent-grid">
+              <ParentCard cat={mother} label="Мама" fallback={legacyMother}/>
+              <ParentCard cat={father} label="Папа" fallback={legacyFather}/>
+            </div>
+            {ancestors.length > 0 && <><button type="button" className="pedigree-toggle" onClick={() => setShowAncestors(value => !value)}>{showAncestors ? 'Скрыть предков' : 'Показать бабушек и дедушек'} <span>{showAncestors ? '−' : '+'}</span></button>
+              {showAncestors && <div className="pedigree-ancestors"><span className="pedigree-label">Второе поколение · предки родителей</span><div className="pedigree-parent-grid">
+                {ancestors.map(item => <ParentCard key={item.label} cat={item.cat} label={item.label} fallback={item.fallback}/>)}
+              </div></div>}
+            </>}
+          </div>
+          {cat.pedigree && <p className="muted pedigree-note">{cat.pedigree}</p>}
         </section>}
         <a className="button button-dark" href={`mailto:${siteSettings.email || "hello@mirangel.ru"}?subject=Вопрос%20о%20котёнке`}>Узнать о котёнке <ArrowRight size={16}/></a>
       </div>
