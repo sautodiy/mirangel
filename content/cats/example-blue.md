@@ -1,5 +1,5 @@
 ---
-title: Имя котёнка
+title: МиниГоша
 published: true
 image: ""
 gallery:
@@ -13,8 +13,8 @@ birthDate: 2026-03-15
 status: Свободен
 description: Нежный и любознательный малыш. Здесь будет описание характера,
   привычек и особенностей котёнка.
-mother: ""
-father: ""
+mother: химочка
+father: гоша
 pedigree: ""
 ---
 
