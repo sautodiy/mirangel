@@ -46,3 +46,19 @@ collections:
       - { label: "Краткое описание", name: "excerpt", widget: "text" }
       - { label: "Текст", name: "body", widget: "markdown" }
       - { label: "Опубликовано", name: "published", widget: "boolean", default: true }
+  - name: "settings"
+    label: "Настройки сайта"
+    files:
+      - name: "general"
+        label: "Главная страница и контакты"
+        file: "content/settings/site.md"
+        format: "frontmatter"
+        fields:
+          - { label: "Название питомника", name: "siteName", widget: "string" }
+          - { label: "Короткий слоган", name: "tagline", widget: "string" }
+          - { label: "Текст на главной", name: "heroText", widget: "text" }
+          - { label: "Заголовок о питомнике", name: "aboutTitle", widget: "string" }
+          - { label: "Текст о питомнике", name: "aboutText", widget: "text" }
+          - { label: "Электронная почта", name: "email", widget: "string", required: false }
+          - { label: "Телефон", name: "phone", widget: "string", required: false }
+          - { label: "Ссылка на Instagram", name: "instagram", widget: "string", required: false }
