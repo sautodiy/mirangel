@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
-import { ArrowDown, ArrowRight, Instagram, Mail, Menu, PawPrint, Phone, X, Heart, ShieldCheck, Award, House } from 'lucide-react';
+import { ArrowDown, ArrowRight, Instagram, Mail, Menu, PawPrint, Phone, X, Heart, ShieldCheck, Award, House, Medal, CalendarDays, BadgeCheck } from 'lucide-react';
 import { cats, news, siteSettings } from './data/content.js';
 
 const publishedCats = cats.filter((cat) => cat.published);
@@ -41,7 +41,33 @@ function CatCard({ cat }) {
 }
 
 function Home() {
-  return <><section className="hero"><div className="hero-copy"><div className="eyebrow"><span/> {siteSettings.tagline || 'Небольшой семейный питомник'}</div><h1>Красота в<br/><em>каждой детали.</em></h1><p className="hero-lead">{siteSettings.heroText || 'Mirangel — мир британских кошек с благородным характером, выразительным взглядом и большим сердцем.'}</p><div className="hero-actions"><Link className="button button-dark" to="/cats">Наши кошки <ArrowRight size={17}/></Link><a className="text-link" href="#about">О питомнике <ArrowDown size={15}/></a></div><div className="hero-note"><span className="note-line"/>Британские короткошёрстные<br/>и длинношёрстные</div></div><div className="hero-art"><img className="hero-cat-photo" src="/images/uploads/%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BA%D0%BE%D1%82%20%D0%B2%20%D1%82%D1%91%D0%BF%D0%BB%D0%BE%D0%BC%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%8C%D0%B5%D1%80%D0%B5.png" alt="Британская кошка питомника Mirangel"/><img className="hero-cat-detail" src="/images/uploads/Kremowa%20i%20szara%20para%20kot%C3%B3w%20w%20przytulnym%20wn%C4%99trzu.png" alt="Ещё одна кошка питомника Mirangel"/><div className="hero-photo-shade"/><div className="hero-caption">A little world<br/>of elegance</div><div className="hero-stamp">RAISED WITH LOVE</div></div><div className="hero-bottom">MIRANGEL CATTERY <span>·</span> RUSSIA</div></section><section className="intro section" id="about"><div className="section-kicker">01 / О питомнике</div><div className="intro-grid"><h2>Тихая роскошь.<br/><em>Настоящая нежность.</em></h2><div><p className="large-copy">{siteSettings.aboutTitle || 'Мы верим, что характер важнее громких слов, а забота начинается задолго до первой встречи.'}</p><p className="muted">{siteSettings.aboutText || 'В Mirangel растут британские короткошёрстные и длинношёрстные кошки. Мы уделяем внимание здоровью, темпераменту и бережной социализации каждого малыша.'}</p><a className="under-link" href="#contacts">Связаться с нами <ArrowRight size={15}/></a></div></div></section><section className="values-panel" aria-label="Принципы питомника">
+  return <><section className="hero"><div className="hero-copy"><div className="eyebrow"><span/> {siteSettings.tagline || 'Небольшой семейный питомник'}</div><h1>Красота в<br/><em>каждой детали.</em></h1><p className="hero-lead">{siteSettings.heroText || 'Mirangel — мир британских кошек с благородным характером, выразительным взглядом и большим сердцем.'}</p><div className="hero-actions"><Link className="button button-dark" to="/cats">Наши кошки <ArrowRight size={17}/></Link><a className="text-link" href="#about">О питомнике <ArrowDown size={15}/></a></div><div className="hero-note"><span className="note-line"/>Британские короткошёрстные<br/>и длинношёрстные</div></div><div className="hero-art"><img className="hero-cat-photo" src="/images/uploads/%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BA%D0%BE%D1%82%20%D0%B2%20%D1%82%D1%91%D0%BF%D0%BB%D0%BE%D0%BC%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%8C%D0%B5%D1%80%D0%B5.png" alt="Британская кошка питомника Mirangel"/><img className="hero-cat-detail" src="/images/uploads/Kremowa%20i%20szara%20para%20kot%C3%B3w%20w%20przytulnym%20wn%C4%99trzu.png" alt="Ещё одна кошка питомника Mirangel"/><div className="hero-photo-shade"/><div className="hero-caption">A little world<br/>of elegance</div><div className="hero-stamp">RAISED WITH LOVE</div></div><div className="hero-bottom">MIRANGEL CATTERY <span>·</span> RUSSIA</div></section><section className="about-story section" id="about">
+  <div className="section-kicker">01 / О питомнике</div>
+  <div className="about-story-grid">
+    <div className="about-story-media">
+      <div className="about-photo-main"><img src="/images/about/mirangel-about.webp" alt="Британская длинношёрстная кошка в уютном светлом интерьере"/><span className="about-photo-label">MIRANGEL / CATTERY</span></div>
+      <div className="about-photo-detail"><img src="/images/about/mirangel-about.webp" alt="Портрет кошки питомника Mirangel"/><span>Маленький мир большой нежности</span></div>
+      <div className="about-photo-seal"><PawPrint size={17}/><span>RAISED<br/>WITH LOVE</span></div>
+    </div>
+    <div className="about-story-copy">
+      <span className="about-overline">A LITTLE WORLD OF ELEGANCE</span>
+      <h2>Тихая роскошь.<br/><em>Настоящая нежность.</em></h2>
+      <p className="about-lead">{siteSettings.aboutTitle || 'Мы верим, что характер важнее громких слов, а забота начинается задолго до первой встречи.'}</p>
+      <p className="about-description">{siteSettings.aboutText || 'Mirangel — пространство, где британские короткошёрстные и длинношёрстные кошки растут в атмосфере внимания и заботы. Для нас важны здоровье, уравновешенный характер и бережная социализация каждого малыша.'}</p>
+      <div className="about-signature"><span className="signature-line"/><span>С теплом, команда Mirangel</span></div>
+      <a className="about-contact-button" href="#contacts">Познакомиться с питомником <ArrowRight size={17}/></a>
+    </div>
+  </div>
+  <div className="about-achievements" aria-label="Информация о питомнике">
+    <div className="about-demo-note">Демонстрационные данные · временные достижения для макета</div>
+    <div className="about-achievements-grid">
+      <article className="about-achievement"><span className="achievement-icon"><CalendarDays size={28}/></span><div><strong>2021</strong><h3>Год основания</h3><p>Временный пример, заменить на реальный</p></div></article>
+      <article className="about-achievement"><span className="achievement-icon"><Medal size={29}/></span><div><strong>12+</strong><h3>Выставочных наград</h3><p>Демонстрационное значение</p></div></article>
+      <article className="about-achievement"><span className="achievement-icon"><BadgeCheck size={29}/></span><div><strong>WCF</strong><h3>Породная регистрация</h3><p>Временная подпись, требует проверки</p></div></article>
+      <article className="about-achievement"><span className="achievement-icon"><PawPrint size={29}/></span><div><strong>2</strong><h3>Типа шерсти</h3><p>Короткошёрстные и длинношёрстные</p></div></article>
+    </div>
+  </div>
+</section><section className="values-panel" aria-label="Принципы питомника">
   <div className="values-inner">
     <div className="values-intro"><span className="section-kicker">МИР MIRANGEL</span><h2>Важное —<br/><em>в каждой детали.</em></h2><p>Забота о питомцах и доверие будущих владельцев — основа нашей работы.</p></div>
     <div className="values-grid">
