@@ -101,5 +101,9 @@ function readCollection(files, type) {
   });
 }
 
+const settingsFiles = import.meta.glob('../../content/settings/site.md', { eager: true, query: '?raw', import: 'default' });
+const settingsRaw = Object.values(settingsFiles)[0] || '';
+export const siteSettings = parseFrontmatter(settingsRaw).data;
+
 export const cats = readCollection(catFiles, 'cats');
 export const news = readCollection(newsFiles, 'news');
