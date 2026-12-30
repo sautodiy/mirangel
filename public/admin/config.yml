@@ -2,8 +2,8 @@ backend:
   name: github
   repo: sautodiy/mirangel
   branch: main
-  # Для входа через GitHub потребуется настроить OAuth proxy.
-  # После настройки добавим base_url и auth_endpoint.
+  base_url: https://mirangel-cms-auth.sautov-d.workers.dev
+  auth_endpoint: /auth
 
 media_folder: "public/images/uploads"
 public_folder: "/images/uploads"
