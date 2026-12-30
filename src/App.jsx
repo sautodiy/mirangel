@@ -45,8 +45,8 @@ function Home() {
   <div className="section-kicker">01 / О питомнике</div>
   <div className="about-story-grid">
     <div className="about-story-media">
-      <div className="about-photo-main"><img src="/images/about/mirangel-about.svg" alt="Британская длинношёрстная кошка в уютном светлом интерьере"/><span className="about-photo-label">MIRANGEL / CATTERY</span></div>
-      <div className="about-photo-detail"><img src="/images/about/mirangel-about.svg" alt="Портрет кошки питомника Mirangel"/><span>Маленький мир большой нежности</span></div>
+      <div className="about-photo-main"><img src="/images/about/mirangel-about.webp" alt="Британская длинношёрстная кошка в уютном светлом интерьере"/><span className="about-photo-label">MIRANGEL / CATTERY</span></div>
+      <div className="about-photo-detail"><img src="/images/about/mirangel-about.webp" alt="Портрет кошки питомника Mirangel"/><span>Маленький мир большой нежности</span></div>
       <div className="about-photo-seal"><PawPrint size={17}/><span>RAISED<br/>WITH LOVE</span></div>
     </div>
     <div className="about-story-copy">
