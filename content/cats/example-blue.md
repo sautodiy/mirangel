@@ -5,7 +5,6 @@ image: ""
 gallery:
   - /images/uploads/images.jpg
   - /images/uploads/1.png
-  - /images/uploads/images.jpg
 breed: Британская короткошёрстная
 sex: Кошка
 color: Голубой
