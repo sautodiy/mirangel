@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
 import { ArrowDown, ArrowRight, Instagram, Mail, Menu, PawPrint, Phone, X } from 'lucide-react';
-import { cats, news } from './data/cats.js';
+import { cats, news } from './data/content.js';
 
 const visibleCats = cats.filter((cat) => cat.published);
 const visibleNews = news.filter((item) => item.published);
