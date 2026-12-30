@@ -107,8 +107,9 @@ function CatPage() {
   const gallery = [...new Set([cat.image, ...(cat.gallery || [])].filter(Boolean))];
   const mother = cat.parents?.motherSlug ? catsBySlug.get(cat.parents.motherSlug) : null;
   const father = cat.parents?.fatherSlug ? catsBySlug.get(cat.parents.fatherSlug) : null;
-  const legacyMother = cat.parents?.motherName || (!mother ? (cat.parents?.motherSlug || cat.parents?.mother || '') : '');
-  const legacyFather = cat.parents?.fatherName || (!father ? (cat.parents?.fatherSlug || cat.parents?.father || '') : '');
+  const parentText = value => typeof value === 'string' ? value.trim() : (typeof value === 'number' && value > 0 ? String(value) : '');
+  const legacyMother = parentText(cat.parents?.motherName) || (!mother ? parentText(cat.parents?.motherSlug) || parentText(cat.parents?.mother) : '');
+  const legacyFather = parentText(cat.parents?.fatherName) || (!father ? parentText(cat.parents?.fatherSlug) || parentText(cat.parents?.father) : '');
   const hasParents = Boolean(mother || father || legacyMother || legacyFather);
   const ancestors = [
     { label: 'Бабушка по маме', cat: mother?.parents?.motherSlug ? catsBySlug.get(mother.parents.motherSlug) : null, fallback: mother?.parents?.motherName || mother?.parents?.mother || cat.maternalGrandmother },
