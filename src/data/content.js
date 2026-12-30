@@ -55,7 +55,12 @@ function parseFrontmatter(raw) {
       continue;
     }
 
-    data[key] = parseScalar(value);
+    const continued = [value];
+    while (i + 1 < lines.length && /^\s{2,}\S/.test(lines[i + 1]) && !/^\s+-\s*/.test(lines[i + 1])) {
+      i += 1;
+      continued.push(lines[i].trim());
+    }
+    data[key] = parseScalar(continued.join(' '));
   }
 
   return { data, content };
