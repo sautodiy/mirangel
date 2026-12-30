@@ -7,6 +7,7 @@ gallery:
   - /images/uploads/images.jpg
   - /images/uploads/images-1-.jpg
   - /images/uploads/images2.jpg
+coverPhotoIndex: 2
 breed: Британская короткошёрстная
 sex: Кот
 color: биколор
