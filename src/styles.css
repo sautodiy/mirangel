@@ -51,3 +51,7 @@
 .pedigree-document strong{font:500 14px 'Playfair Display',serif}
 .pedigree-document small{font-size:9px;color:var(--muted)}
 .pedigree-document>svg{color:var(--gold);flex:none}
+
+.status-reserved{border-color:#c5ae7e;color:#927344}
+.status-sold{border-color:#c8b7b0;color:#8b6c62}
+.status-home{border-color:#aab8a5;color:#657b60}
