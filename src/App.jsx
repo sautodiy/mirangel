@@ -145,7 +145,7 @@ function CatPage() {
           {father && <div><dt>Папа</dt><dd><Link to={`/cats/${father.slug}`}>{father.name}</Link></dd></div>}
           {!father && legacyFather && <div><dt>Папа</dt><dd>{legacyFather}</dd></div>}
         </dl>
-        {(cat.pedigree || hasParents || ancestors.length) && <section className="pedigree">
+        {(cat.pedigree || hasParents || ancestors.length > 0) && <section className="pedigree">
           <div className="pedigree-heading"><div><span className="section-kicker">MIRANGEL / FAMILY</span><h3>Родословная</h3></div><span className="pedigree-generation-count">до 3 поколений</span></div>
           <div className="pedigree-tree">
             <span className="pedigree-label">Первое поколение · родители</span>
