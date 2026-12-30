@@ -1,14 +1,15 @@
 ---
 title: МиниГоша
 published: true
+showInCatalog: true
 image: ""
 gallery:
   - /images/uploads/images.jpg
   - /images/uploads/images-1-.jpg
   - /images/uploads/images2.jpg
 breed: Британская короткошёрстная
-sex: Кошка
-color: Голубой
+sex: Кот
+color: биколор
 birthDate: 2026-03-15
 status: Свободен
 description: Нежный и любознательный малыш. Здесь будет описание характера,
