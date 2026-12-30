@@ -16,6 +16,17 @@ function CatVisual({ cat, large = false }) {
   return <div className={large ? 'cat-visual cat-visual-large' : 'cat-visual'}>{cat.image ? <img src={cat.image} alt={cat.name}/> : <div className="cat-placeholder"><PawPrint size={large ? 52 : 38}/><span>Фотография скоро появится</span></div>}<span className="visual-breed">{cat.breed}</span></div>;
 }
 
+function GalleryLightbox({ images, index, name, onClose, onChange }) {
+  const current = images[index];
+  return <div className="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографий" onClick={onClose}>
+    <button className="lightbox-close" onClick={onClose} aria-label="Закрыть"><X size={25}/></button>
+    {images.length > 1 && <button className="lightbox-arrow lightbox-prev" onClick={event => { event.stopPropagation(); onChange((index - 1 + images.length) % images.length); }} aria-label="Предыдущее фото">‹</button>}
+    <img src={current} alt={name} onClick={event => event.stopPropagation()}/>
+    {images.length > 1 && <button className="lightbox-arrow lightbox-next" onClick={event => { event.stopPropagation(); onChange((index + 1) % images.length); }} aria-label="Следующее фото">›</button>}
+    <span className="lightbox-count">{index + 1} / {images.length}</span>
+  </div>;
+}
+
 function formatBirthDate(value) {
   if (!value) return '';
   const date = new Date(`${value}T00:00:00`);
@@ -47,6 +58,13 @@ function CatPage() {
   const parents = cat.parents || {};
   const hasParents = Boolean(parents.mother || parents.father);
   const birthDate = formatBirthDate(cat.birthDate);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+  const grandparents = [
+    { label: 'Бабушка по маме', value: cat.maternalGrandmother },
+    { label: 'Дедушка по маме', value: cat.maternalGrandfather },
+    { label: 'Бабушка по папе', value: cat.paternalGrandmother },
+    { label: 'Дедушка по папе', value: cat.paternalGrandfather }
+  ].filter(item => item.value);
 
   return <main className="page section">
     <Link to="/cats" className="under-link">← Все кошки</Link>
@@ -54,9 +72,9 @@ function CatPage() {
       <div className="detail-media">
         <CatVisual cat={cat} large/>
         {gallery.length > 1 && <div className="cat-gallery" aria-label="Фотогалерея">
-          {gallery.map((src, index) => <a className="gallery-photo" href={src} target="_blank" rel="noreferrer" key={src}>
+          {gallery.map((src, index) => <button className="gallery-photo" type="button" onClick={() => setLightboxIndex(index)} key={src} aria-label={`Открыть фотографию ${index + 1}`}>
             <img src={src} alt={`${cat.name}, фотография ${index + 1}`}/>
-          </a>)}
+          </button>)}
         </div>}
       </div>
       <div className="detail-copy">
@@ -72,14 +90,23 @@ function CatPage() {
           {parents.mother && <div><dt>Мама</dt><dd>{parents.mother}</dd></div>}
           {parents.father && <div><dt>Папа</dt><dd>{parents.father}</dd></div>}
         </dl>
-        {(cat.pedigree || hasParents) && <section className="pedigree">
+        {(cat.pedigree || hasParents || grandparents.length) && <section className="pedigree">
           <h3>Родословная</h3>
           {cat.pedigree && <p className="muted">{cat.pedigree}</p>}
-          {hasParents && <p className="pedigree-parents">{[parents.mother && `Мама: ${parents.mother}`, parents.father && `Папа: ${parents.father}`].filter(Boolean).join(' · ')}</p>}
+          {(hasParents || grandparents.length > 0) && <div className="pedigree-tree">
+            <div className="pedigree-generation"><span className="pedigree-label">Родители</span><div className="pedigree-pair">
+              {parents.mother && <div className="pedigree-node"><small>Мама</small>{parents.mother}</div>}
+              {parents.father && <div className="pedigree-node"><small>Папа</small>{parents.father}</div>}
+            </div></div>
+            {grandparents.length > 0 && <div className="pedigree-generation"><span className="pedigree-label">Предыдущее поколение</span><div className="pedigree-pair">
+              {grandparents.map(item => <div className="pedigree-node" key={item.label}><small>{item.label}</small>{item.value}</div>)}
+            </div></div>}
+          </div>}
         </section>}
         <a className="button button-dark" href={`mailto:${siteSettings.email || "hello@mirangel.ru"}?subject=Вопрос%20о%20котёнке`}>Узнать о котёнке <ArrowRight size={16}/></a>
       </div>
     </div>
+    {lightboxIndex !== null && <GalleryLightbox images={gallery} index={lightboxIndex} name={cat.name} onClose={() => setLightboxIndex(null)} onChange={setLightboxIndex}/>}
   </main>;
 }
 
