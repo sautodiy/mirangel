@@ -70,8 +70,8 @@ function CatPage() {
   const gallery = [...new Set([cat.image, ...(cat.gallery || [])].filter(Boolean))];
   const mother = cat.parents?.motherSlug ? catsBySlug.get(cat.parents.motherSlug) : null;
   const father = cat.parents?.fatherSlug ? catsBySlug.get(cat.parents.fatherSlug) : null;
-  const legacyMother = cat.parents?.motherName || (!cat.parents?.motherSlug ? cat.parents?.mother : '');
-  const legacyFather = cat.parents?.fatherName || (!cat.parents?.fatherSlug ? cat.parents?.father : '');
+  const legacyMother = cat.parents?.motherName || (!mother ? (cat.parents?.motherSlug || cat.parents?.mother || '') : '');
+  const legacyFather = cat.parents?.fatherName || (!father ? (cat.parents?.fatherSlug || cat.parents?.father || '') : '');
   const hasParents = Boolean(mother || father || legacyMother || legacyFather);
   const ancestors = [
     { label: 'Бабушка по маме', cat: mother?.parents?.motherSlug ? catsBySlug.get(mother.parents.motherSlug) : null, fallback: mother?.parents?.motherName || mother?.parents?.mother || cat.maternalGrandmother },
