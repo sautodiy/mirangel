@@ -85,12 +85,18 @@ function readCollection(files, type) {
         description: data.description || '',
         gallery: Array.isArray(data.gallery) ? data.gallery : [],
         image: data.image || (Array.isArray(data.gallery) ? data.gallery[0] || '' : ''),
-        parents: { mother: data.mother || '', father: data.father || '' },
+        parents: {
+          motherSlug: data.mother || '',
+          fatherSlug: data.father || '',
+          motherName: data.motherName || '',
+          fatherName: data.fatherName || ''
+        },
         maternalGrandmother: data.maternalGrandmother || '',
         maternalGrandfather: data.maternalGrandfather || '',
         paternalGrandmother: data.paternalGrandmother || '',
         paternalGrandfather: data.paternalGrandfather || '',
         pedigree: data.pedigree || '',
+        showInCatalog: data.showInCatalog !== false,
         published: data.published === true
       };
     }
