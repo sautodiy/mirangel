@@ -86,6 +86,10 @@ function readCollection(files, type) {
         gallery: Array.isArray(data.gallery) ? data.gallery : [],
         image: data.image || (Array.isArray(data.gallery) ? data.gallery[0] || '' : ''),
         parents: { mother: data.mother || '', father: data.father || '' },
+        maternalGrandmother: data.maternalGrandmother || '',
+        maternalGrandfather: data.maternalGrandfather || '',
+        paternalGrandmother: data.paternalGrandmother || '',
+        paternalGrandfather: data.paternalGrandfather || '',
         pedigree: data.pedigree || '',
         published: data.published === true
       };
