@@ -122,6 +122,7 @@ function CatPage() {
             </>}
           </div>
           {cat.pedigree && <p className="muted pedigree-note">{cat.pedigree}</p>}
+          {cat.pedigreeDocument && <a className="pedigree-document" href={cat.pedigreeDocument} target="_blank" rel="noreferrer"><span><strong>Официальная родословная</strong><small>Открыть прикреплённый документ</small></span><ArrowRight size={17}/></a>}
         </section>}
         <a className="button button-dark" href={`mailto:${siteSettings.email || "hello@mirangel.ru"}?subject=Вопрос%20о%20котёнке`}>Узнать о котёнке <ArrowRight size={16}/></a>
       </div>
