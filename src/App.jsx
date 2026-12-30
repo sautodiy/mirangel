@@ -51,6 +51,7 @@ function CatsPage() {
 
 function CatPage() {
   const { slug } = useParams();
+  const [lightboxIndex, setLightboxIndex] = useState(null);
   const cat = visibleCats.find(item => item.slug === slug);
   if (!cat) return <main className="page section"><h1>Страница не найдена</h1><Link to="/cats" className="under-link">Вернуться в каталог</Link></main>;
 
@@ -58,7 +59,6 @@ function CatPage() {
   const parents = cat.parents || {};
   const hasParents = Boolean(parents.mother || parents.father);
   const birthDate = formatBirthDate(cat.birthDate);
-  const [lightboxIndex, setLightboxIndex] = useState(null);
   const grandparents = [
     { label: 'Бабушка по маме', value: cat.maternalGrandmother },
     { label: 'Дедушка по маме', value: cat.maternalGrandfather },
