@@ -32,7 +32,11 @@ collections:
       - { label: "Описание характера", name: "description", widget: "text" }
       - { label: "Мама", name: "mother", widget: "string", required: false }
       - { label: "Папа", name: "father", widget: "string", required: false }
-      - { label: "Родословная", name: "pedigree", widget: "text", required: false }
+      - { label: "Бабушка по маме", name: "maternalGrandmother", widget: "string", required: false }
+      - { label: "Дедушка по маме", name: "maternalGrandfather", widget: "string", required: false }
+      - { label: "Бабушка по папе", name: "paternalGrandmother", widget: "string", required: false }
+      - { label: "Дедушка по папе", name: "paternalGrandfather", widget: "string", required: false }
+      - { label: "Дополнительная информация о родословной", name: "pedigree", widget: "text", required: false }
   - name: "news"
     label: "Новости"
     folder: "content/news"
