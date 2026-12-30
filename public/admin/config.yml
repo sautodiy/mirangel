@@ -27,9 +27,9 @@ collections:
       - { label: "Фотографии", name: "gallery", widget: "list", required: false, field: { label: "Фото", name: "photo", widget: "image" } }
       - { label: "Порода", name: "breed", widget: "select", options: ["Британская короткошёрстная", "Британская длинношёрстная"] }
       - { label: "Пол", name: "sex", widget: "select", options: ["Кот", "Кошка"] }
-      - { label: "Окрас", name: "color", widget: "string" }
+      - { label: "Окрас", name: "color", widget: "string", hint: "Укажите точный окрас: голубой, лиловый, шоколадный, чёрный, кремовый, биколор, черепаховый, серебристая шиншилла, золотая затушёванная и другие варианты." }
       - { label: "Дата рождения", name: "birthDate", widget: "datetime", date_format: "YYYY-MM-DD", picker_utc: true }
-      - { label: "Статус", name: "status", widget: "select", options: ["Свободен", "Резерв", "Дома"] }
+      - { label: "Статус", name: "status", widget: "select", options: ["Свободен", "Резерв", "Продан", "Оставлен в питомнике", "Недоступен"], default: "Свободен" }
       - { label: "Описание характера", name: "description", widget: "text" }
       - label: "Мама"
         name: "mother"
