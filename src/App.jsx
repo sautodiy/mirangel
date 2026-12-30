@@ -37,7 +37,7 @@ function formatBirthDate(value) {
 }
 
 function CatCard({ cat }) {
-  return <Link className="cat-card" to={`/cats/${cat.slug}`}><CatVisual cat={cat}/><div className="cat-card-info"><div><h3>{cat.name}</h3><p>{cat.color}{cat.color && cat.sex ? ' · ' : ''}{cat.sex.toLowerCase()}</p></div><span className={cat.status === 'Свободен' ? 'status status-free' : 'status'}>{cat.status}</span></div></Link>;
+  return <Link className="cat-card" to={`/cats/${cat.slug}`}><CatVisual cat={cat}/><div className="cat-card-info"><div><h3>{cat.name}</h3><p>{cat.color}{cat.color && cat.sex ? ' · ' : ''}{cat.sex.toLowerCase()}</p></div><span className={cat.status === 'Свободен' ? 'status status-free' : cat.status === 'Резерв' ? 'status status-reserved' : cat.status === 'Продан' ? 'status status-sold' : cat.status === 'Оставлен в питомнике' ? 'status status-home' : 'status'}>{cat.status}</span></div></Link>;
 }
 
 function Home() {
@@ -48,7 +48,7 @@ function CatsPage() {
   const [breed, setBreed] = useState('Все');
   const [status, setStatus] = useState('Все');
   const filtered = useMemo(() => visibleCats.filter(c => (breed === 'Все' || c.breed.includes(breed)) && (status === 'Все' || c.status === status)), [breed, status]);
-  return <main className="page section"><div className="section-kicker">КОЛЛЕКЦИЯ / MIRANGEL</div><div className="page-heading"><h1>Наши <em>кошки</em></h1><p>Каждый характер — отдельная история.</p></div><div className="filters"><label>Порода <select value={breed} onChange={e => setBreed(e.target.value)}><option>Все</option><option>короткошёрстная</option><option>длинношёрстная</option></select></label><label>Статус <select value={status} onChange={e => setStatus(e.target.value)}><option>Все</option><option>Свободен</option><option>Резерв</option><option>Дома</option></select></label><span>{filtered.length} питомца</span></div><div className="cat-grid">{filtered.map(cat => <CatCard key={cat.slug} cat={cat}/>)}</div>{!filtered.length && <p className="empty">По выбранным параметрам пока никого нет.</p>}</main>;
+  return <main className="page section"><div className="section-kicker">КОЛЛЕКЦИЯ / MIRANGEL</div><div className="page-heading"><h1>Наши <em>кошки</em></h1><p>Каждый характер — отдельная история.</p></div><div className="filters"><label>Порода <select value={breed} onChange={e => setBreed(e.target.value)}><option>Все</option><option>короткошёрстная</option><option>длинношёрстная</option></select></label><label>Статус <select value={status} onChange={e => setStatus(e.target.value)}><option>Все</option><option>Свободен</option><option>Резерв</option><option>Продан</option><option>Оставлен в питомнике</option><option>Недоступен</option></select></label><span>{filtered.length} питомца</span></div><div className="cat-grid">{filtered.map(cat => <CatCard key={cat.slug} cat={cat}/>)}</div>{!filtered.length && <p className="empty">По выбранным параметрам пока никого нет.</p>}</main>;
 }
 
 function ParentCard({ cat, label, fallback }) {
@@ -95,7 +95,7 @@ function CatPage() {
       <div className="detail-copy">
         <div className="section-kicker">MIRANGEL / PROFILE</div>
         <h1>{cat.name}</h1>
-        <span className={cat.status === 'Свободен' ? 'status status-free' : 'status'}>{cat.status}</span>
+        <span className={cat.status === 'Свободен' ? 'status status-free' : cat.status === 'Резерв' ? 'status status-reserved' : cat.status === 'Продан' ? 'status status-sold' : cat.status === 'Оставлен в питомнике' ? 'status status-home' : 'status'}>{cat.status}</span>
         {cat.description && <p className="large-copy">{cat.description}</p>}
         <dl className="facts">
           {cat.breed && <div><dt>Порода</dt><dd>{cat.breed}</dd></div>}
