@@ -11,7 +11,7 @@ const visibleNews = news.filter((item) => item.published);
 function Header() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
-  return <header className="header"><Link className="brand" to="/" onClick={close}><span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M13 29 18 11l14 10 14-10 5 18c2 18-7 27-19 27S11 47 13 29Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M23 35c2-3 5-4 9-4s7 1 9 4M26 40h.5M37.5 40h.5M29 46c2 1.5 4 1.5 6 0" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><path d="m25 10 2-5 5 3 5-3 2 5" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/></svg></span><span>mirangel<small>BRITISH CATTERY</small></span></Link><button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Открыть меню">{open ? <X/> : <Menu/>}</button><nav className={open ? 'nav nav-open' : 'nav'}><NavLink to="/cats" onClick={close}>Наши кошки</NavLink><a href="/#about" onClick={close}>О питомнике</a><NavLink to="/news" onClick={close}>Новости</NavLink><a href="/#contacts" onClick={close}>Контакты</a><Link className="nav-cta" to="/cats" onClick={close}>Познакомиться <ArrowRight size={15}/></Link></nav></header>;
+  return <header className="header"><Link className="brand" to="/" onClick={close}><span className="brand-mark" aria-hidden="true"><img src="/images/brand/mirangel-logo.svg" alt=""/></span><span>mirangel<small>BRITISH CATTERY</small></span></Link><button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Открыть меню">{open ? <X/> : <Menu/>}</button><nav className={open ? 'nav nav-open' : 'nav'}><NavLink to="/cats" onClick={close}>Наши кошки</NavLink><a href="/#about" onClick={close}>О питомнике</a><NavLink to="/news" onClick={close}>Новости</NavLink><a href="/#contacts" onClick={close}>Контакты</a><Link className="nav-cta" to="/cats" onClick={close}>Познакомиться <ArrowRight size={15}/></Link></nav></header>;
 }
 
 function CatVisual({ cat, large = false }) {
@@ -172,7 +172,7 @@ function NewsPage() {
 }
 
 function Footer() {
-  return <footer className="footer"><Link className="brand brand-footer" to="/"><span className="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M13 29 18 11l14 10 14-10 5 18c2 18-7 27-19 27S11 47 13 29Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="M23 35c2-3 5-4 9-4s7 1 9 4M26 40h.5M37.5 40h.5M29 46c2 1.5 4 1.5 6 0" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/><path d="m25 10 2-5 5 3 5-3 2 5" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/></svg></span><span>mirangel<small>BRITISH CATTERY</small></span></Link><p>Британские кошки с любовью и заботой.</p><div className="footer-bottom"><span>© {new Date().getFullYear()} MIRANGEL</span><span>Сделано с заботой о маленьких лапах</span><a href="/admin/">Администрирование</a></div></footer>;
+  return <footer className="footer"><Link className="brand brand-footer" to="/"><span className="brand-mark" aria-hidden="true"><img src="/images/brand/mirangel-logo.svg" alt=""/></span><span>mirangel<small>BRITISH CATTERY</small></span></Link><p>Британские кошки с любовью и заботой.</p><div className="footer-bottom"><span>© {new Date().getFullYear()} MIRANGEL</span><span>Сделано с заботой о маленьких лапах</span><a href="/admin/">Администрирование</a></div></footer>;
 }
 
 export default function App() {
