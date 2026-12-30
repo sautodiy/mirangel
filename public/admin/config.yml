@@ -27,7 +27,7 @@ collections:
       - { label: "Порода", name: "breed", widget: "select", options: ["Британская короткошёрстная", "Британская длинношёрстная"] }
       - { label: "Пол", name: "sex", widget: "select", options: ["Кот", "Кошка"] }
       - { label: "Окрас", name: "color", widget: "string" }
-      - { label: "Дата рождения", name: "birthDate", widget: "date", format: "YYYY-MM-DD" }
+      - { label: "Дата рождения", name: "birthDate", widget: "datetime", date_format: "YYYY-MM-DD", picker_utc: true }
       - { label: "Статус", name: "status", widget: "select", options: ["Свободен", "Резерв", "Дома"] }
       - { label: "Описание характера", name: "description", widget: "text" }
       - { label: "Мама", name: "mother", widget: "string", required: false }
