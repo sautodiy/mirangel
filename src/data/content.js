@@ -84,7 +84,13 @@ function readCollection(files, type) {
         status: data.status || 'Свободен',
         description: data.description || '',
         gallery: Array.isArray(data.gallery) ? data.gallery : [],
-        image: data.image || (Array.isArray(data.gallery) ? data.gallery[0] || '' : ''),
+        image: (() => {
+          const gallery = Array.isArray(data.gallery) ? data.gallery : [];
+          const coverIndex = Number(data.coverPhotoIndex);
+          return Number.isInteger(coverIndex) && coverIndex >= 1 && gallery[coverIndex - 1]
+            ? gallery[coverIndex - 1]
+            : (data.image || gallery[0] || '');
+        })(),
         parents: {
           motherSlug: data.mother || '',
           fatherSlug: data.father || '',
