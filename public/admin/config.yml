@@ -12,7 +12,7 @@ locale: "ru"
 
 collections:
   - name: "cats"
-    label: "Кошки и котята"
+    label: "Кошки, котята и производители"
     label_singular: "Животное"
     folder: "content/cats"
     create: true
@@ -22,6 +22,7 @@ collections:
     fields:
       - { label: "Имя", name: "title", widget: "string" }
       - { label: "Опубликовано", name: "published", widget: "boolean", default: true }
+      - { label: "Показывать в каталоге", name: "showInCatalog", widget: "boolean", default: true, hint: "Отключите для родителей и производителей, которые должны быть доступны в родословной, но не отображаться в общем каталоге." }
       - { label: "Главное фото", name: "image", widget: "image", required: false }
       - { label: "Фотографии", name: "gallery", widget: "list", required: false, field: { label: "Фото", name: "photo", widget: "image" } }
       - { label: "Порода", name: "breed", widget: "select", options: ["Британская короткошёрстная", "Британская длинношёрстная"] }
@@ -30,12 +31,28 @@ collections:
       - { label: "Дата рождения", name: "birthDate", widget: "datetime", date_format: "YYYY-MM-DD", picker_utc: true }
       - { label: "Статус", name: "status", widget: "select", options: ["Свободен", "Резерв", "Дома"] }
       - { label: "Описание характера", name: "description", widget: "text" }
-      - { label: "Мама", name: "mother", widget: "string", required: false }
-      - { label: "Папа", name: "father", widget: "string", required: false }
-      - { label: "Бабушка по маме", name: "maternalGrandmother", widget: "string", required: false }
-      - { label: "Дедушка по маме", name: "maternalGrandfather", widget: "string", required: false }
-      - { label: "Бабушка по папе", name: "paternalGrandmother", widget: "string", required: false }
-      - { label: "Дедушка по папе", name: "paternalGrandfather", widget: "string", required: false }
+      - label: "Мама"
+        name: "mother"
+        widget: "relation"
+        collection: "cats"
+        search_fields: ["title"]
+        value_field: "{{slug}}"
+        display_fields: ["title", "breed", "color"]
+        required: false
+        hint: "Выберите карточку матери. Её фото и родители автоматически появятся в родословной."
+      - label: "Папа"
+        name: "father"
+        widget: "relation"
+        collection: "cats"
+        search_fields: ["title"]
+        value_field: "{{slug}}"
+        display_fields: ["title", "breed", "color"]
+        required: false
+        hint: "Выберите карточку отца. Его фото и родители автоматически появятся в родословной."
+      - { label: "Бабушка по маме (старый формат)", name: "maternalGrandmother", widget: "string", required: false }
+      - { label: "Дедушка по маме (старый формат)", name: "maternalGrandfather", widget: "string", required: false }
+      - { label: "Бабушка по папе (старый формат)", name: "paternalGrandmother", widget: "string", required: false }
+      - { label: "Дедушка по папе (старый формат)", name: "paternalGrandfather", widget: "string", required: false }
       - { label: "Дополнительная информация о родословной", name: "pedigree", widget: "text", required: false }
   - name: "news"
     label: "Новости"
