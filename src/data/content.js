@@ -96,6 +96,7 @@ function readCollection(files, type) {
         paternalGrandmother: data.paternalGrandmother || '',
         paternalGrandfather: data.paternalGrandfather || '',
         pedigree: data.pedigree || '',
+        pedigreeDocument: data.pedigreeDocument || '',
         showInCatalog: data.showInCatalog !== false,
         published: data.published === true
       };
