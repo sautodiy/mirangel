@@ -1,0 +1,48 @@
+backend:
+  name: github
+  repo: sautodiy/mirangel
+  branch: main
+  # Для входа через GitHub потребуется настроить OAuth proxy.
+  # После настройки добавим base_url и auth_endpoint.
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+locale: "ru"
+
+collections:
+  - name: "cats"
+    label: "Кошки и котята"
+    label_singular: "Животное"
+    folder: "content/cats"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Имя", name: "title", widget: "string" }
+      - { label: "Опубликовано", name: "published", widget: "boolean", default: true }
+      - { label: "Главное фото", name: "image", widget: "image", required: false }
+      - { label: "Фотографии", name: "gallery", widget: "list", required: false, field: { label: "Фото", name: "photo", widget: "image" } }
+      - { label: "Порода", name: "breed", widget: "select", options: ["Британская короткошёрстная", "Британская длинношёрстная"] }
+      - { label: "Пол", name: "sex", widget: "select", options: ["Кот", "Кошка"] }
+      - { label: "Окрас", name: "color", widget: "string" }
+      - { label: "Дата рождения", name: "birthDate", widget: "date", format: "YYYY-MM-DD" }
+      - { label: "Статус", name: "status", widget: "select", options: ["Свободен", "Резерв", "Дома"] }
+      - { label: "Описание характера", name: "description", widget: "text" }
+      - { label: "Мама", name: "mother", widget: "string", required: false }
+      - { label: "Папа", name: "father", widget: "string", required: false }
+      - { label: "Родословная", name: "pedigree", widget: "text", required: false }
+  - name: "news"
+    label: "Новости"
+    folder: "content/news"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    fields:
+      - { label: "Заголовок", name: "title", widget: "string" }
+      - { label: "Дата", name: "date", widget: "datetime" }
+      - { label: "Краткое описание", name: "excerpt", widget: "text" }
+      - { label: "Текст", name: "body", widget: "markdown" }
+      - { label: "Опубликовано", name: "published", widget: "boolean", default: true }
