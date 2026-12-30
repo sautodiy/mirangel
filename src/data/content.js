@@ -1,11 +1,72 @@
-import matter from 'gray-matter';
+function parseScalar(value) {
+  const text = value.trim();
+  if (text === '') return '';
+  if (text === 'true') return true;
+  if (text === 'false') return false;
+  if (text === 'null' || text === '~') return null;
+  if (text.startsWith('"') && text.endsWith('"')) {
+    try { return JSON.parse(text); } catch { return text.slice(1, -1); }
+  }
+  if (text.startsWith("'") && text.endsWith("'")) {
+    return text.slice(1, -1).replace(/''/g, "'");
+  }
+  if (text.startsWith('[') && text.endsWith(']')) {
+    const inner = text.slice(1, -1).trim();
+    return inner ? inner.split(',').map((item) => parseScalar(item)) : [];
+  }
+  return text;
+}
+
+function parseFrontmatter(raw) {
+  const normalized = raw.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+  if (!normalized.startsWith('---\n')) return { data: {}, content: normalized };
+  const end = normalized.indexOf('\n---', 4);
+  if (end === -1) return { data: {}, content: normalized };
+
+  const source = normalized.slice(4, end);
+  const content = normalized.slice(end + 4).replace(/^\n/, '');
+  const lines = source.split('\n');
+  const data = {};
+
+  for (let i = 0; i < lines.length; i += 1) {
+    const match = lines[i].match(/^([A-Za-z0-9_-]+):(?:\s*(.*))?$/);
+    if (!match) continue;
+
+    const key = match[1];
+    const value = match[2] ?? '';
+
+    if (value === '|' || value === '|-' || value === '>' || value === '>-') {
+      const block = [];
+      while (i + 1 < lines.length && (/^\s+/.test(lines[i + 1]) || lines[i + 1] === '')) {
+        i += 1;
+        block.push(lines[i].replace(/^\s{2}/, ''));
+      }
+      data[key] = value.startsWith('>') ? block.join(' ').trim() : block.join('\n').trim();
+      continue;
+    }
+
+    if (value === '') {
+      const items = [];
+      while (i + 1 < lines.length && /^\s+-\s*/.test(lines[i + 1])) {
+        i += 1;
+        items.push(parseScalar(lines[i].replace(/^\s+-\s*/, '')));
+      }
+      data[key] = items;
+      continue;
+    }
+
+    data[key] = parseScalar(value);
+  }
+
+  return { data, content };
+}
 
 const catFiles = import.meta.glob('../../content/cats/*.md', { eager: true, query: '?raw', import: 'default' });
 const newsFiles = import.meta.glob('../../content/news/*.md', { eager: true, query: '?raw', import: 'default' });
 
 function readCollection(files, type) {
   return Object.entries(files).map(([path, raw]) => {
-    const { data, content } = matter(raw);
+    const { data, content } = parseFrontmatter(raw);
     const slug = path.split('/').pop().replace(/\.md$/, '');
     if (type === 'cats') {
       return {
@@ -18,7 +79,7 @@ function readCollection(files, type) {
         status: data.status || 'Свободен',
         description: data.description || '',
         image: data.image || '',
-        gallery: data.gallery || [],
+        gallery: Array.isArray(data.gallery) ? data.gallery : [],
         parents: { mother: data.mother || '', father: data.father || '' },
         pedigree: data.pedigree || '',
         published: data.published === true
