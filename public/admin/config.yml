@@ -24,7 +24,8 @@ collections:
       - { label: "Опубликовано", name: "published", widget: "boolean", default: true }
       - { label: "Показывать в каталоге", name: "showInCatalog", widget: "boolean", default: true, hint: "Отключите для родителей и производителей, которые должны быть доступны в родословной, но не отображаться в общем каталоге." }
       - { label: "Главное фото", name: "image", widget: "image", required: false }
-      - { label: "Фотографии", name: "gallery", widget: "list", required: false, field: { label: "Фото", name: "photo", widget: "image" } }
+      - { label: "Фотографии", name: "gallery", widget: "list", required: false, hint: "Добавляйте снимки, перетаскивайте их для изменения порядка. Удалить или заменить фото можно внутри каждого элемента списка.", field: { label: "Фото", name: "photo", widget: "image" } }
+      - { label: "Главное фото из галереи", name: "coverPhotoIndex", widget: "number", value_type: "int", min: 1, step: 1, required: false, hint: "Укажите порядковый номер фото в галерее. Например, 2 выберет второе фото. Оставьте пустым, чтобы использовать поле «Главное фото»." }
       - { label: "Порода", name: "breed", widget: "select", options: ["Британская короткошёрстная", "Британская длинношёрстная"] }
       - { label: "Пол", name: "sex", widget: "select", options: ["Кот", "Кошка"] }
       - { label: "Окрас", name: "color", widget: "string", hint: "Укажите точный окрас: голубой, лиловый, шоколадный, чёрный, кремовый, биколор, черепаховый, серебристая шиншилла, золотая затушёванная и другие варианты." }
