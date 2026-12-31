@@ -368,3 +368,91 @@ html, body, #root { min-height: 100%; }
 #root { min-height: 100vh; display: flex; flex-direction: column; }
 #root > .page { flex: 1 0 auto; min-height: 0; width: 100%; }
 .footer { flex-shrink: 0; margin-top: auto; }
+
+
+/* Mirangel achievement cards: quiet luxury treatment */
+.about-achievements{
+  margin-top:76px;
+  padding:34px 0 8px;
+  border-top:1px solid rgba(165,138,91,.28);
+  isolation:isolate;
+}
+.about-achievements::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  right:-34px;
+  top:12px;
+  width:190px;
+  height:150px;
+  opacity:.055;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 25%, #a27c43 0 10%, transparent 11%),
+    radial-gradient(ellipse at 27% 48%, #a27c43 0 12%, transparent 13%),
+    radial-gradient(ellipse at 73% 48%, #a27c43 0 12%, transparent 13%),
+    radial-gradient(ellipse at 38% 78%, #a27c43 0 12%, transparent 13%),
+    radial-gradient(ellipse at 62% 78%, #a27c43 0 12%, transparent 13%);
+  transform:rotate(-12deg);
+}
+.about-achievements-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+}
+.about-achievement,
+.about-achievement:first-child,
+.about-achievement:last-child{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  min-width:0;
+  padding:22px 18px;
+  border:1px solid rgba(165,138,91,.24);
+  border-radius:3px;
+  background:rgba(255,253,248,.68);
+  box-shadow:0 8px 24px rgba(73,58,35,.035);
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.about-achievement:hover{
+  transform:translateY(-3px);
+  border-color:rgba(165,138,91,.48);
+  box-shadow:0 13px 28px rgba(73,58,35,.07);
+}
+.achievement-icon{
+  width:48px;
+  height:48px;
+  flex:0 0 48px;
+  display:grid;
+  place-items:center;
+  color:#9d7941;
+  border:1px solid rgba(165,138,91,.35);
+  border-radius:50%;
+  background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(239,229,210,.56));
+}
+.about-achievement strong{
+  display:block;
+  margin:0 0 5px;
+  color:#59472e;
+  font:500 27px/1.05 'Playfair Display',serif;
+  letter-spacing:-.025em;
+}
+.about-achievement h3{
+  margin:0;
+  color:#403a30;
+  font:500 16px/1.35 'Playfair Display',serif;
+}
+@media(max-width:900px){
+  .about-achievements{margin-top:54px}
+  .about-achievements-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .about-achievement,.about-achievement:first-child,.about-achievement:last-child{padding:18px 16px}
+}
+@media(max-width:560px){
+  .about-achievements{margin-top:42px;padding-top:24px}
+  .about-achievements-grid{grid-template-columns:1fr;gap:10px}
+  .about-achievement,.about-achievement:first-child,.about-achievement:last-child{padding:16px;gap:14px}
+  .achievement-icon{width:44px;height:44px;flex-basis:44px}
+  .about-achievement strong{font-size:25px}
+  .about-achievement h3{font-size:15px}
+}
