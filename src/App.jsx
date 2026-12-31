@@ -80,7 +80,7 @@ function Home() {
   <div className="values-inner">
     <div className="values-intro"><span className="section-kicker">{siteSettings.valuesKicker || 'МИР MIRANGEL'}</span><h2>{(siteSettings.valuesTitle || 'Важное — в каждой детали.').split(' — ')[0]} —<br/><em>{(siteSettings.valuesTitle || 'Важное — в каждой детали.').split(' — ')[1] || 'в каждой детали.'}</em></h2><p>{siteSettings.valuesIntro || 'Забота о питомцах и доверие будущих владельцев — основа нашей работы.'}</p></div>
     <div className="values-grid">
-      {aboutValues.map(({ Icon, title, text }, index) => <article className="value-card" key={index}><span className="value-icon"><Icon size={25} strokeWidth={1.35}/></span><h3>{title}</h3></article>)}
+      {aboutValues.map(({ Icon, title, text }, index) => <article className="value-card" key={index}><span className="value-icon"><Icon size={25} strokeWidth={1.35}/></span><h3>{title}</h3>{text && <p>{text}</p>}</article>)}
     </div>
     <span className="values-watermark" aria-hidden="true"><PawPrint size={112} strokeWidth={.7}/></span>
   </div>
