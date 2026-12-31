@@ -638,3 +638,24 @@ html, body, #root { min-height: 100%; }
   .nav{gap:clamp(18px,1.8vw,30px);font-size:15px}
   .nav-cta{font-size:13px;padding:15px 21px}
 }
+
+
+/* Quiet heritage signature: a small British-cat mark and founding year. */
+.header-signature{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-left:auto;
+  margin-right:clamp(24px,4vw,64px);
+  color:#8b7654;
+  white-space:nowrap;
+}
+.header-signature svg{flex:none;color:#a58a5b}
+.header-signature span{
+  font:500 9px/1 'Manrope','DM Sans',sans-serif;
+  letter-spacing:.19em;
+}
+.header-signature i{font-style:normal;color:#b79a68;padding:0 3px}
+@media(max-width:850px){
+  .header-signature{display:none}
+}
