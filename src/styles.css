@@ -640,13 +640,15 @@ html, body, #root { min-height: 100%; }
 }
 
 
-/* Quiet heritage signature: a small British-cat mark and founding year. */
+/* Quiet heritage signature, aligned beside navigation with a fine gold divider. */
 .header-signature{
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:10px;
   margin-left:auto;
-  margin-right:clamp(24px,4vw,64px);
+  margin-right:clamp(16px,2vw,30px);
+  padding-right:clamp(16px,2vw,30px);
+  border-right:1px solid rgba(165,138,91,.55);
   color:#8b7654;
   white-space:nowrap;
 }
