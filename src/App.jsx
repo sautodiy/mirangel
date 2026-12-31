@@ -41,6 +41,18 @@ function CatCard({ cat }) {
 }
 
 function Home() {
+  const aboutStats = [
+    { Icon: CalendarDays, value: siteSettings.aboutStat1Value || '2021', title: siteSettings.aboutStat1Title || 'Год основания', text: siteSettings.aboutStat1Text || 'Временный пример, заменить на реальный' },
+    { Icon: Medal, value: siteSettings.aboutStat2Value || '12+', title: siteSettings.aboutStat2Title || 'Выставочных наград', text: siteSettings.aboutStat2Text || 'Демонстрационное значение' },
+    { Icon: BadgeCheck, value: siteSettings.aboutStat3Value || 'WCF', title: siteSettings.aboutStat3Title || 'Породная регистрация', text: siteSettings.aboutStat3Text || 'Временная подпись, требует проверки' },
+    { Icon: PawPrint, value: siteSettings.aboutStat4Value || '2', title: siteSettings.aboutStat4Title || 'Типа шерсти', text: siteSettings.aboutStat4Text || 'Короткошёрстные и длинношёрстные' }
+  ];
+  const aboutValues = [
+    { Icon: Heart, title: siteSettings.value1Title || 'Забота и любовь', text: siteSettings.value1Text || 'Тепло, внимание и бережное отношение с первых дней.' },
+    { Icon: ShieldCheck, title: siteSettings.value2Title || 'Здоровье и контроль', text: siteSettings.value2Text || 'Внимание к самочувствию, уходу и развитию каждого котёнка.' },
+    { Icon: Award, title: siteSettings.value3Title || 'Породные стандарты', text: siteSettings.value3Text || 'Уважение к особенностям и характеру британской породы.' },
+    { Icon: House, title: siteSettings.value4Title || 'Поддержка семьи', text: siteSettings.value4Text || 'Остаёмся на связи и после переезда малыша в новый дом.' }
+  ];
   return <><section className="hero"><div className="hero-copy"><div className="eyebrow"><span/> {siteSettings.tagline || 'Небольшой семейный питомник'}</div><h1>Красота в<br/><em>каждой детали.</em></h1><p className="hero-lead">{siteSettings.heroText || 'Mirangel — мир британских кошек с благородным характером, выразительным взглядом и большим сердцем.'}</p><div className="hero-actions"><Link className="button button-dark" to="/cats">Наши кошки <ArrowRight size={17}/></Link><a className="text-link" href="#about">О питомнике <ArrowDown size={15}/></a></div><div className="hero-note"><span className="note-line"/>Британские короткошёрстные<br/>и длинношёрстные</div></div><div className="hero-art"><img className="hero-cat-photo" src="/images/uploads/%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BA%D0%BE%D1%82%20%D0%B2%20%D1%82%D1%91%D0%BF%D0%BB%D0%BE%D0%BC%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%8C%D0%B5%D1%80%D0%B5.png" alt="Британская кошка питомника Mirangel"/><img className="hero-cat-detail" src="/images/uploads/Kremowa%20i%20szara%20para%20kot%C3%B3w%20w%20przytulnym%20wn%C4%99trzu.png" alt="Ещё одна кошка питомника Mirangel"/><div className="hero-photo-shade"/><div className="hero-caption">A little world<br/>of elegance</div><div className="hero-stamp">RAISED WITH LOVE</div></div><div className="hero-bottom">MIRANGEL CATTERY <span>·</span> RUSSIA</div></section><section className="about-story section" id="about">
   <div className="section-kicker">01 / О питомнике</div>
   <div className="about-story-grid">
@@ -59,22 +71,16 @@ function Home() {
     </div>
   </div>
   <div className="about-achievements" aria-label="Информация о питомнике">
-    <div className="about-demo-note">Демонстрационные данные · временные достижения для макета</div>
+    {siteSettings.aboutStatsNote && <div className="about-demo-note">{siteSettings.aboutStatsNote}</div>}
     <div className="about-achievements-grid">
-      <article className="about-achievement"><span className="achievement-icon"><CalendarDays size={28}/></span><div><strong>2021</strong><h3>Год основания</h3><p>Временный пример, заменить на реальный</p></div></article>
-      <article className="about-achievement"><span className="achievement-icon"><Medal size={29}/></span><div><strong>12+</strong><h3>Выставочных наград</h3><p>Демонстрационное значение</p></div></article>
-      <article className="about-achievement"><span className="achievement-icon"><BadgeCheck size={29}/></span><div><strong>WCF</strong><h3>Породная регистрация</h3><p>Временная подпись, требует проверки</p></div></article>
-      <article className="about-achievement"><span className="achievement-icon"><PawPrint size={29}/></span><div><strong>2</strong><h3>Типа шерсти</h3><p>Короткошёрстные и длинношёрстные</p></div></article>
+      {aboutStats.map(({ Icon, value, title, text }, index) => <article className="about-achievement" key={index}><span className="achievement-icon"><Icon size={28}/></span><div><strong>{value}</strong><h3>{title}</h3><p>{text}</p></div></article>)}
     </div>
   </div>
 </section><section className="values-panel" aria-label="Принципы питомника">
   <div className="values-inner">
-    <div className="values-intro"><span className="section-kicker">МИР MIRANGEL</span><h2>Важное —<br/><em>в каждой детали.</em></h2><p>Забота о питомцах и доверие будущих владельцев — основа нашей работы.</p></div>
+    <div className="values-intro"><span className="section-kicker">{siteSettings.valuesKicker || 'МИР MIRANGEL'}</span><h2>{(siteSettings.valuesTitle || 'Важное — в каждой детали.').split(' — ')[0]} —<br/><em>{(siteSettings.valuesTitle || 'Важное — в каждой детали.').split(' — ')[1] || 'в каждой детали.'}</em></h2><p>{siteSettings.valuesIntro || 'Забота о питомцах и доверие будущих владельцев — основа нашей работы.'}</p></div>
     <div className="values-grid">
-      <article className="value-card"><span className="value-icon"><Heart size={25} strokeWidth={1.35}/></span><h3>Забота и любовь</h3><p>Тепло, внимание и бережное отношение с первых дней.</p></article>
-      <article className="value-card"><span className="value-icon"><ShieldCheck size={25} strokeWidth={1.35}/></span><h3>Здоровье и контроль</h3><p>Внимание к самочувствию, уходу и развитию каждого котёнка.</p></article>
-      <article className="value-card"><span className="value-icon"><Award size={25} strokeWidth={1.35}/></span><h3>Породные стандарты</h3><p>Уважение к особенностям и характеру британской породы.</p></article>
-      <article className="value-card"><span className="value-icon"><House size={25} strokeWidth={1.35}/></span><h3>Поддержка семьи</h3><p>Остаёмся на связи и после переезда малыша в новый дом.</p></article>
+      {aboutValues.map(({ Icon, title, text }, index) => <article className="value-card" key={index}><span className="value-icon"><Icon size={25} strokeWidth={1.35}/></span><h3>{title}</h3><p>{text}</p></article>)}
     </div>
     <span className="values-watermark" aria-hidden="true"><PawPrint size={112} strokeWidth={.7}/></span>
   </div>
