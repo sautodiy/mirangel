@@ -73,7 +73,7 @@ function Home() {
   <div className="about-achievements" aria-label="Информация о питомнике">
     {siteSettings.aboutStatsNote && <div className="about-demo-note">{siteSettings.aboutStatsNote}</div>}
     <div className="about-achievements-grid">
-      {aboutStats.map(({ Icon, value, title, text }, index) => <article className="about-achievement" key={index}><span className="achievement-icon"><Icon size={28}/></span><div><strong>{value}</strong><h3>{title}</h3></div></article>)}
+      {aboutStats.map(({ Icon, value, title }, index) => <article className="about-achievement" key={index}><span className="achievement-icon"><Icon size={28}/></span><div><strong>{value}</strong><h3>{title}</h3></div></article>)}
     </div>
   </div>
 </section><section className="values-panel" aria-label="Принципы питомника">
