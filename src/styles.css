@@ -593,3 +593,28 @@ html, body, #root { min-height: 100%; }
   .hero-actions{gap:12px}
   .hero-actions .hero-button{min-width:0;min-height:50px;padding:0 18px}
 }
+
+
+/* Larger hero buttons, following the proportions marked in the reference. */
+.hero-actions{gap:18px}
+.hero-actions .hero-button{
+  min-height:72px;
+  min-width:218px;
+  padding:0 30px;
+  gap:18px;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:0;
+}
+.hero-actions .hero-button svg{width:21px;height:21px;flex-shrink:0}
+@media(max-width:640px){
+  .hero-actions{gap:12px}
+  .hero-actions .hero-button{
+    min-height:58px;
+    min-width:0;
+    padding:0 19px;
+    gap:12px;
+    font-size:14px;
+  }
+  .hero-actions .hero-button svg{width:18px;height:18px}
+}
