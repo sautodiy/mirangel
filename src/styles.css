@@ -552,7 +552,7 @@ html, body, #root { min-height: 100%; }
   }
   .values-grid .value-icon svg{width:27px;height:27px}
   .values-grid .value-card h3{font-size:17px;margin-bottom:8px}
-  .values-grid .value-card p{font-size:13px;line-height:1.65
+  .values-grid .value-card p{font-size:13px;line-height:1.65;
   text-align:justify;
   text-justify:inter-word;}
 }
