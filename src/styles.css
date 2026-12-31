@@ -480,3 +480,27 @@ html, body, #root { min-height: 100%; }
 @media(max-width:560px){
   .about-achievement h3,.value-card h3{font-size:16px;line-height:1.4}
 }
+
+/* Unify Latin, Cyrillic and numeric achievement typography. */
+.about-achievement strong{
+  font-family:'Manrope','DM Sans',sans-serif;
+  font-size:29px;
+  font-weight:700;
+  line-height:1.12;
+  letter-spacing:-.045em;
+  font-variant-numeric:tabular-nums lining-nums;
+  color:#59472e;
+}
+.about-achievement h3,
+.value-card h3{
+  font-family:'Manrope','DM Sans',sans-serif;
+  font-size:16px;
+  font-weight:600;
+  line-height:1.45;
+  letter-spacing:-.025em;
+  font-synthesis:none;
+}
+@media(max-width:560px){
+  .about-achievement strong{font-size:27px}
+  .about-achievement h3,.value-card h3{font-size:15px}
+}
