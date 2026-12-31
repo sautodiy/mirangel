@@ -398,7 +398,7 @@ html, body, #root { min-height: 100%; }
 .about-achievements-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:14px;
+  gap:18px;
 }
 .about-achievement,
 .about-achievement:first-child,
@@ -406,9 +406,10 @@ html, body, #root { min-height: 100%; }
   position:relative;
   display:flex;
   align-items:center;
-  gap:16px;
+  gap:19px;
   min-width:0;
-  padding:22px 18px;
+  min-height:132px;
+  padding:28px 22px;
   border:1px solid rgba(165,138,91,.24);
   border-radius:3px;
   background:rgba(255,253,248,.68);
@@ -421,9 +422,9 @@ html, body, #root { min-height: 100%; }
   box-shadow:0 13px 28px rgba(73,58,35,.07);
 }
 .achievement-icon{
-  width:48px;
-  height:48px;
-  flex:0 0 48px;
+  width:58px;
+  height:58px;
+  flex:0 0 58px;
   display:grid;
   place-items:center;
   color:#9d7941;
@@ -435,24 +436,24 @@ html, body, #root { min-height: 100%; }
   display:block;
   margin:0 0 5px;
   color:#59472e;
-  font:500 27px/1.05 'Playfair Display',serif;
+  font:500 33px/1.05 'Playfair Display',serif;
   letter-spacing:-.025em;
 }
 .about-achievement h3{
   margin:0;
   color:#403a30;
-  font:500 16px/1.35 'Playfair Display',serif;
+  font:500 19px/1.4 'Playfair Display',serif;
 }
 @media(max-width:900px){
   .about-achievements{margin-top:54px}
   .about-achievements-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .about-achievement,.about-achievement:first-child,.about-achievement:last-child{padding:18px 16px}
+   .about-achievement,.about-achievement:first-child,.about-achievement:last-child{padding:23px 19px;min-height:124px}
 }
 @media(max-width:560px){
   .about-achievements{margin-top:42px;padding-top:24px}
   .about-achievements-grid{grid-template-columns:1fr;gap:10px}
-  .about-achievement,.about-achievement:first-child,.about-achievement:last-child{padding:16px;gap:14px}
-  .achievement-icon{width:44px;height:44px;flex-basis:44px}
-  .about-achievement strong{font-size:25px}
-  .about-achievement h3{font-size:15px}
+   .about-achievement,.about-achievement:first-child,.about-achievement:last-child{padding:20px;gap:16px;min-height:112px}
+  .achievement-icon{width:50px;height:50px;flex-basis:50px}
+  .about-achievement strong{font-size:29px}
+  .about-achievement h3{font-size:17px}
 }
