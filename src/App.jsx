@@ -42,10 +42,10 @@ function CatCard({ cat }) {
 
 function Home() {
   const aboutStats = [
-    { Icon: CalendarDays, value: siteSettings.aboutStat1Value || '2021', title: siteSettings.aboutStat1Title || 'Год основания', text: siteSettings.aboutStat1Text || 'Временный пример, заменить на реальный' },
-    { Icon: Medal, value: siteSettings.aboutStat2Value || '12+', title: siteSettings.aboutStat2Title || 'Выставочных наград', text: siteSettings.aboutStat2Text || 'Демонстрационное значение' },
-    { Icon: BadgeCheck, value: siteSettings.aboutStat3Value || 'WCF', title: siteSettings.aboutStat3Title || 'Породная регистрация', text: siteSettings.aboutStat3Text || 'Временная подпись, требует проверки' },
-    { Icon: PawPrint, value: siteSettings.aboutStat4Value || '2', title: siteSettings.aboutStat4Title || 'Типа шерсти', text: siteSettings.aboutStat4Text || 'Короткошёрстные и длинношёрстные' }
+    { Icon: CalendarDays, value: siteSettings.aboutStat1Value || '2021', title: siteSettings.aboutStat1Title || 'Год основания' },
+    { Icon: Medal, value: siteSettings.aboutStat2Value || '12+', title: siteSettings.aboutStat2Title || 'Выставочных наград' },
+    { Icon: BadgeCheck, value: siteSettings.aboutStat3Value || 'WCF', title: siteSettings.aboutStat3Title || 'Породная регистрация' },
+    { Icon: PawPrint, value: siteSettings.aboutStat4Value || '2', title: siteSettings.aboutStat4Title || 'Типа шерсти' }
   ];
   const aboutValues = [
     { Icon: Heart, title: siteSettings.value1Title || 'Забота и любовь', text: siteSettings.value1Text || 'Тепло, внимание и бережное отношение с первых дней.' },
@@ -73,14 +73,14 @@ function Home() {
   <div className="about-achievements" aria-label="Информация о питомнике">
     {siteSettings.aboutStatsNote && <div className="about-demo-note">{siteSettings.aboutStatsNote}</div>}
     <div className="about-achievements-grid">
-      {aboutStats.map(({ Icon, value, title, text }, index) => <article className="about-achievement" key={index}><span className="achievement-icon"><Icon size={28}/></span><div><strong>{value}</strong><h3>{title}</h3><p>{text}</p></div></article>)}
+      {aboutStats.map(({ Icon, value, title, text }, index) => <article className="about-achievement" key={index}><span className="achievement-icon"><Icon size={28}/></span><div><strong>{value}</strong><h3>{title}</h3></div></article>)}
     </div>
   </div>
 </section><section className="values-panel" aria-label="Принципы питомника">
   <div className="values-inner">
     <div className="values-intro"><span className="section-kicker">{siteSettings.valuesKicker || 'МИР MIRANGEL'}</span><h2>{(siteSettings.valuesTitle || 'Важное — в каждой детали.').split(' — ')[0]} —<br/><em>{(siteSettings.valuesTitle || 'Важное — в каждой детали.').split(' — ')[1] || 'в каждой детали.'}</em></h2><p>{siteSettings.valuesIntro || 'Забота о питомцах и доверие будущих владельцев — основа нашей работы.'}</p></div>
     <div className="values-grid">
-      {aboutValues.map(({ Icon, title, text }, index) => <article className="value-card" key={index}><span className="value-icon"><Icon size={25} strokeWidth={1.35}/></span><h3>{title}</h3><p>{text}</p></article>)}
+      {aboutValues.map(({ Icon, title, text }, index) => <article className="value-card" key={index}><span className="value-icon"><Icon size={25} strokeWidth={1.35}/></span><h3>{title}</h3></article>)}
     </div>
     <span className="values-watermark" aria-hidden="true"><PawPrint size={112} strokeWidth={.7}/></span>
   </div>
