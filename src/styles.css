@@ -640,24 +640,30 @@ html, body, #root { min-height: 100%; }
 }
 
 
-/* Quiet heritage signature, aligned beside navigation with a fine gold divider. */
+/* Quiet heritage signature, balanced in scale with the navigation. */
 .header-signature{
   display:flex;
   align-items:center;
-  gap:10px;
+  gap:13px;
   margin-left:auto;
-  margin-right:clamp(16px,2vw,30px);
-  padding-right:clamp(16px,2vw,30px);
-  border-right:1px solid rgba(165,138,91,.55);
-  color:#8b7654;
+  margin-right:clamp(18px,2.1vw,32px);
+  padding-right:clamp(18px,2.1vw,32px);
+  border-right:1.5px solid rgba(165,138,91,.82);
+  color:#806943;
   white-space:nowrap;
 }
-.header-signature svg{flex:none;color:#a58a5b}
-.header-signature span{
-  font:500 9px/1 'Manrope','DM Sans',sans-serif;
-  letter-spacing:.19em;
+.header-signature svg{
+  flex:none;
+  width:27px;
+  height:27px;
+  color:#987642;
+  stroke-width:1.55;
 }
-.header-signature i{font-style:normal;color:#b79a68;padding:0 3px}
+.header-signature span{
+  font:600 11px/1 'Manrope','DM Sans',sans-serif;
+  letter-spacing:.17em;
+}
+.header-signature i{font-style:normal;color:#a58a5b;padding:0 4px}
 @media(max-width:850px){
   .header-signature{display:none}
 }
