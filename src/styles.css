@@ -618,3 +618,11 @@ html, body, #root { min-height: 100%; }
   }
   .hero-actions .hero-button svg{width:18px;height:18px}
 }
+
+
+/* Header navigation: improve readability and balance the space between brand and links. */
+@media(min-width:851px){
+  .brand{font-size:32px}
+  .nav{font-size:15px;gap:clamp(20px,2.25vw,38px)}
+  .nav-cta{font-size:13px;padding:15px 22px}
+}
