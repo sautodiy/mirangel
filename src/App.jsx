@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, NavLink, Route, Routes, useParams } from 'react-router-dom';
-import { ArrowDown, ArrowRight, Instagram, Mail, Menu, PawPrint, Phone, X, Heart, ShieldCheck, Award, House, Medal, CalendarDays, BadgeCheck } from 'lucide-react';
+import { ArrowDown, ArrowRight, Instagram, Mail, Menu, PawPrint, Phone, X, Heart, ShieldCheck, Award, House, Medal, CalendarDays, BadgeCheck, Cat } from 'lucide-react';
 import { cats, news, siteSettings } from './data/content.js';
 
 const publishedCats = cats.filter((cat) => cat.published);
@@ -11,7 +11,7 @@ const visibleNews = news.filter((item) => item.published);
 function Header() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
-  return <header className="header"><Link className="brand" to="/" onClick={close}><span className="brand-mark" aria-hidden="true"><img src="/images/uploads/%D0%AD%D0%BB%D0%B5%D0%B3%D0%B0%D0%BD%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BE%D1%82%20%D1%81%20%D0%B7%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%D0%B9%20%D0%BA%D0%BE%D1%80%D0%BE%D0%BD%D0%BE%D0%B9.png" alt=""/></span><span>mirangel<small>BRITISH CATTERY</small></span></Link><button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Открыть меню">{open ? <X/> : <Menu/>}</button><nav className={open ? 'nav nav-open' : 'nav'}><NavLink to="/cats" onClick={close}>Наши кошки</NavLink><a href="/#about" onClick={close}>О питомнике</a><NavLink to="/news" onClick={close}>Новости</NavLink><a href="/#contacts" onClick={close}>Контакты</a><Link className="nav-cta" to="/cats" onClick={close}>Познакомиться <ArrowRight size={15}/></Link></nav></header>;
+  return <header className="header"><Link className="brand" to="/" onClick={close}><span className="brand-mark" aria-hidden="true"><img src="/images/uploads/%D0%AD%D0%BB%D0%B5%D0%B3%D0%B0%D0%BD%D1%82%D0%BD%D1%8B%D0%B9%20%D0%BA%D0%BE%D1%82%20%D1%81%20%D0%B7%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%D0%B9%20%D0%BA%D0%BE%D1%80%D0%BE%D0%BD%D0%BE%D0%B9.png" alt=""/></span><span>mirangel<small>BRITISH CATTERY</small></span></Link><div className="header-signature" aria-label="British cats, since 2013"><Cat size={21} strokeWidth={1.25}/><span>BRITISH CATS <i>·</i> SINCE 2013</span></div><button className="menu-toggle" onClick={() => setOpen(!open)} aria-label="Открыть меню">{open ? <X/> : <Menu/>}</button><nav className={open ? 'nav nav-open' : 'nav'}><NavLink to="/cats" onClick={close}>Наши кошки</NavLink><a href="/#about" onClick={close}>О питомнике</a><NavLink to="/news" onClick={close}>Новости</NavLink><a href="/#contacts" onClick={close}>Контакты</a><Link className="nav-cta" to="/cats" onClick={close}>Познакомиться <ArrowRight size={15}/></Link></nav></header>;
 }
 
 function CatVisual({ cat, large = false }) {
