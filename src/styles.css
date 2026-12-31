@@ -626,3 +626,15 @@ html, body, #root { min-height: 100%; }
   .nav{font-size:15px;gap:clamp(20px,2.25vw,38px)}
   .nav-cta{font-size:13px;padding:15px 22px}
 }
+
+
+/* Header refinement: give the brand more presence and tighten the navigation rhythm. */
+@media(min-width:851px){
+  .header{padding-left:clamp(28px,6vw,100px);padding-right:clamp(28px,6vw,100px)}
+  .brand{gap:9px;font-size:33px;letter-spacing:.01em}
+  .brand-mark{width:56px;height:56px;flex-basis:56px}
+  .brand-mark svg{width:46px;height:46px}
+  .brand small{font-size:9px;letter-spacing:.22em}
+  .nav{gap:clamp(18px,1.8vw,30px);font-size:15px}
+  .nav-cta{font-size:13px;padding:15px 21px}
+}
