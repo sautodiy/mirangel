@@ -78,6 +78,30 @@ collections:
           - { label: "Текст на главной", name: "heroText", widget: "text" }
           - { label: "Заголовок о питомнике", name: "aboutTitle", widget: "string" }
           - { label: "Текст о питомнике", name: "aboutText", widget: "text" }
+          - { label: "Блок достижений · подпись", name: "aboutStatsNote", widget: "string", required: false }
+          - { label: "Достижение 1 · значение", name: "aboutStat1Value", widget: "string", required: false }
+          - { label: "Достижение 1 · заголовок", name: "aboutStat1Title", widget: "string", required: false }
+          - { label: "Достижение 1 · пояснение", name: "aboutStat1Text", widget: "string", required: false }
+          - { label: "Достижение 2 · значение", name: "aboutStat2Value", widget: "string", required: false }
+          - { label: "Достижение 2 · заголовок", name: "aboutStat2Title", widget: "string", required: false }
+          - { label: "Достижение 2 · пояснение", name: "aboutStat2Text", widget: "string", required: false }
+          - { label: "Достижение 3 · значение", name: "aboutStat3Value", widget: "string", required: false }
+          - { label: "Достижение 3 · заголовок", name: "aboutStat3Title", widget: "string", required: false }
+          - { label: "Достижение 3 · пояснение", name: "aboutStat3Text", widget: "string", required: false }
+          - { label: "Достижение 4 · значение", name: "aboutStat4Value", widget: "string", required: false }
+          - { label: "Достижение 4 · заголовок", name: "aboutStat4Title", widget: "string", required: false }
+          - { label: "Достижение 4 · пояснение", name: "aboutStat4Text", widget: "string", required: false }
+          - { label: "Панель принципов · надпись", name: "valuesKicker", widget: "string", required: false }
+          - { label: "Панель принципов · заголовок", name: "valuesTitle", widget: "string", required: false }
+          - { label: "Панель принципов · вводный текст", name: "valuesIntro", widget: "text", required: false }
+          - { label: "Принцип 1 · заголовок", name: "value1Title", widget: "string", required: false }
+          - { label: "Принцип 1 · текст", name: "value1Text", widget: "text", required: false }
+          - { label: "Принцип 2 · заголовок", name: "value2Title", widget: "string", required: false }
+          - { label: "Принцип 2 · текст", name: "value2Text", widget: "text", required: false }
+          - { label: "Принцип 3 · заголовок", name: "value3Title", widget: "string", required: false }
+          - { label: "Принцип 3 · текст", name: "value3Text", widget: "text", required: false }
+          - { label: "Принцип 4 · заголовок", name: "value4Title", widget: "string", required: false }
+          - { label: "Принцип 4 · текст", name: "value4Text", widget: "text", required: false }
           - { label: "Электронная почта", name: "email", widget: "string", required: false }
           - { label: "Телефон", name: "phone", widget: "string", required: false }
           - { label: "Ссылка на Instagram", name: "instagram", widget: "string", required: false }
