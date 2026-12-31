@@ -10,16 +10,12 @@ aboutText: В Mirangel растут британские короткошёрс�
 aboutStatsNote: ""
 aboutStat1Value: "2017"
 aboutStat1Title: Год основания
-aboutStat1Text: ""
 aboutStat2Value: 12+
 aboutStat2Title: Выставочных наград
-aboutStat2Text: Демонстрационное значение
 aboutStat3Value: WCF
 aboutStat3Title: Зарегестрированы в системе
-aboutStat3Text: ""
 aboutStat4Value: "На ваш выбор:"
 aboutStat4Title: Короткошёрстные и длинношёрстные
-aboutStat4Text: ""
 valuesKicker: МИР MIRANGEL
 valuesTitle: Важное — в каждой детали.
 valuesIntro: Забота о питомцах и доверие будущих владельцев — основа нашей работы.
