@@ -504,3 +504,53 @@ html, body, #root { min-height: 100%; }
   .about-achievement strong{font-size:27px}
   .about-achievement h3,.value-card h3{font-size:15px}
 }
+
+
+/* Mirangel principles: centered iconography and clearer text hierarchy. */
+.values-grid .value-card{
+  min-height:232px;
+  padding:27px 22px 24px;
+  align-items:center;
+  text-align:center;
+}
+.values-grid .value-icon{
+  width:54px;
+  height:54px;
+  flex:0 0 54px;
+  margin:0 0 19px;
+}
+.values-grid .value-icon svg{
+  width:29px;
+  height:29px;
+}
+.values-grid .value-card h3{
+  margin:0 0 11px;
+  font-size:18px;
+  line-height:1.35;
+  font-weight:700;
+  letter-spacing:-.02em;
+  color:#302b24;
+}
+.values-grid .value-card p{
+  max-width:30ch;
+  margin:0 auto;
+  font-size:14px;
+  line-height:1.7;
+  font-weight:400;
+  color:#554f44;
+}
+@media(max-width:560px){
+  .values-grid .value-card{
+    min-height:0;
+    padding:22px 17px 21px;
+  }
+  .values-grid .value-icon{
+    width:50px;
+    height:50px;
+    flex-basis:50px;
+    margin-bottom:15px;
+  }
+  .values-grid .value-icon svg{width:27px;height:27px}
+  .values-grid .value-card h3{font-size:17px;margin-bottom:8px}
+  .values-grid .value-card p{font-size:13px;line-height:1.65}
+}
